@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E07A5F",
+                        "background-light": "#F2F2E9",
+                        "background-dark": "#201512",
+                        "neo-beige": "#F4F1DE",
+                        "neo-green": "#81B29A"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    },
+                    boxShadow: {
+                        'hard': '4px 4px 0px 0px #000000',
+                        'hard-lg': '8px 8px 0px 0px #000000',
+                    },
+                    borderRadius: {
+                        "none": "0",
+                        "DEFAULT": "0",
+                        "lg": "0",
+                        "xl": "0",
+                        "full": "0",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        * { border-radius: 0 !important; }
+        .neo-border { border: 3px solid #000000; }
+        .neo-shadow { box-shadow: 4px 4px 0px 0px #000000; }
+        .neo-shadow-lg { box-shadow: 8px 8px 0px 0px #000000; }
+        .neo-shadow-active:active { box-shadow: 0px 0px 0px 0px #000000; transform: translate(4px, 4px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-slate-900">
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-background-light border-b-3 border-black px-4 py-4 md:px-8">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl font-bold">coffee</span>
+<span class="text-2xl font-black tracking-tighter uppercase">Inazi Coffee</span>
+</div>
+<div class="hidden md:flex gap-8 font-bold uppercase text-sm tracking-widest">
+<a class="hover:text-primary transition-colors" href="#menu">Menu</a>
+<a class="hover:text-primary transition-colors" href="#space">Space</a>
+<a class="hover:text-primary transition-colors" href="#events">Events</a>
+<a class="hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary neo-border neo-shadow neo-shadow-active px-6 py-2 font-black uppercase text-sm">
+                    Order Now
+                </button>
+<div class="relative bg-white neo-border p-2 cursor-pointer">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-1.5 py-0.5 font-bold">3</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative overflow-hidden border-b-3 border-black bg-neo-green/20 py-16 md:py-32 px-4 md:px-8">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<h1 class="text-6xl md:text-8xl font-black leading-none uppercase tracking-tighter">
+                    Brew.<br/>Chill.<br/>Repeat.
+                </h1>
+<p class="text-xl md:text-2xl font-medium max-w-md border-l-3 border-black pl-6">
+                    Minimal space. Clean drinks. Order in seconds.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-primary neo-border neo-shadow-lg neo-shadow-active px-8 py-4 text-xl font-black uppercase">
+                        Order Now
+                    </button>
+<button class="bg-white neo-border neo-shadow-lg neo-shadow-active px-8 py-4 text-xl font-black uppercase">
+                        View Menu
+                    </button>
+</div>
+</div>
+<div class="relative">
+<div class="neo-border bg-neo-beige neo-shadow-lg aspect-square flex items-center justify-center p-8 overflow-hidden">
+<img class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" data-alt="Minimalist coffee cup with steam on beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-0xtcJGzukBGL0P7rDgy_dz-wiGEHcXj5c8cS1cP9lRSlo4bxUxfKstx9wktWEPOD8-pHpJez2Xdvk-tCJfFydMGkreXoLUbG2JtqBRI6dj9KdnN-hf2ViVKJ61uN8w0HaDLxXBa8SKwGSrgM3_ASv_6Nauj4JOX7MXs41k3_GzXSpmGFsp0r_XbVeA1fuurM0TAI1kzCK4ZF3ndSZaDntuarBFgM4EZyJvbWp66NzXv9igXABxs1q_QbLqwywcpBpvqGHTUoSlTd"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-black text-white p-4 font-black uppercase text-xl">
+                    Freshly Roasted
+                </div>
+</div>
+</div>
+</header>
+<!-- Best Sellers -->
+<section class="py-20 px-4 md:px-8 bg-white border-b-3 border-black">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-end justify-between mb-12">
+<h2 class="text-4xl font-black uppercase tracking-tighter">Best Sellers</h2>
+<span class="text-primary font-bold">Curated for you →</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Item 1 -->
+<div class="neo-border bg-neo-beige p-6 relative group">
+<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
+<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Classic iced latte with espresso layers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAGvEtgDaHSkMGkJ_toeVEQ_nDI4j-ZyfSSn5NAZXiCkrhVFKDOKi_YN2g38QFq2MSUvSGA-eXqrEPiHBWbqu_Bp1k4JvskoTHYZklz21xmWglkrrSsTagqdIPaxoCOAJsu8Ur-n13dNgdmzkLEUEuVRlMhy962GuG_MS-VWeHBiCN2tihONXuD675OpIQ59qmfWXlX9c7aMFDgq2dmg-ilqKSwnul2AFY4rS0KD8tvYE4cLXI9_-KLtRPIhlo9H5384HhNKHmgGGU"/>
+</div>
+<h3 class="text-2xl font-black mb-2 uppercase">Iced Oat Latte</h3>
+<p class="text-lg font-bold mb-4">$5.50</p>
+<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
+</div>
+<!-- Item 2 -->
+<div class="neo-border bg-neo-green/30 p-6 relative group">
+<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
+<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Matcha latte with artistic foam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhzgpbuKGFML4PPffSkEbvkza2yVbhkOGsWYa74BtGjOJ-H2xd0MN-htLmj3covbQj96ZjSiFsMwg1lW6FP65bfV8ctPEQiqEgpO2g16Ggtb-OXB6BjlQozi_WDZpPxcKjFhusezYEXVe22srsGYynMu4VweHTpSdTxHOLo05QZahT_Bi-JPALYu_f-lPZfzq7rR24bLzzr2eNPXBhUAuoCLNtoPAkzPplKGoyCqIx-b0FCBTRUgQaXYCV80dN6sPHbAvKj7ZPoo0r"/>
+</div>
+<h3 class="text-2xl font-black mb-2 uppercase">Ceremonial Matcha</h3>
+<p class="text-lg font-bold mb-4">$6.00</p>
+<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
+</div>
+<!-- Item 3 -->
+<div class="neo-border bg-neo-beige p-6 relative group">
+<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
+<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cold brew coffee in a glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ft9b7A8SD8cVU4lDt0yhIEPOumqvw41__zFleyibisirktImYk2v8bCghorNFpChx25rSKYxX_gR0KduDAf6orPDjUiEg-hLwcSwRwcC_MEHWp8zByiikFy8vAuWu-NtubWosPzXj7KCYoKbPEExDYvRZG_ShpqbLx65CCVCDIzU1zcd9Y0nYtYStQ9WlAGNaYGtCSpjtWlD3IJY4ig72yySC09_4yzVYrBMMF-LL2wCFHpYQPcOozGVIrTvN-X5C5i8dCmINdCG"/>
+</div>
+<h3 class="text-2xl font-black mb-2 uppercase">Signature Cold Brew</h3>
+<p class="text-lg font-bold mb-4">$4.75</p>
+<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Grid Section -->
+<section class="py-20 px-4 md:px-8 bg-background-light border-b-3 border-black" id="menu">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-5xl font-black uppercase tracking-tighter mb-8">The Full Menu</h2>
+<!-- Filters -->
+<div class="flex flex-wrap gap-4 mb-12">
+<button class="bg-primary neo-border px-8 py-2 font-black uppercase text-sm neo-shadow">Coffee</button>
+<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Tea</button>
+<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Freeze</button>
+<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Pastry</button>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<!-- Card -->
+<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
+<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Iced americano on a minimal surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRRUhTFVD53Nik11944GvYfYGZZR6X-EBCEXk_6BUt1HwakbtByMPX3LzTvBmeHWTSCZ9njGPTEU1-81qQ6wUdlkOIuFAE_QtmBlWSEC7gWI5MX89ZdHmBqPzZVTn3h-4Srn5q5Do0eXTe4kUqvpvmo7DsHa0g6eQ7662IAiSNQz87MtPNx12Ma88uXofHD35daq4b2japrW_5oVp6TgaxiaVlC2ibhuD2ORcPDa0c9DnkM62w3zm5JM3vTaV2u9g-j6bukFGlcnjU"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-black uppercase">Iced Americano</h3>
+<span class="text-xl font-bold">$4.25</span>
+</div>
+<div class="space-y-4">
+<div>
+<span class="text-xs font-black uppercase block mb-2">Size</span>
+<div class="flex gap-2">
+<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">S</button>
+<button class="neo-border px-3 py-1 text-xs font-bold hover:bg-black hover:text-white">M</button>
+<button class="neo-border px-3 py-1 text-xs font-bold hover:bg-black hover:text-white">L</button>
+</div>
+</div>
+<div>
+<span class="text-xs font-black uppercase block mb-2">Ice Level</span>
+<div class="flex gap-2">
+<button class="neo-border px-2 py-1 text-[10px] font-bold">NONE</button>
+<button class="neo-border px-2 py-1 text-[10px] font-bold">LESS</button>
+<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">NORMAL</button>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2 border-y-3 border-black">
+<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry" type="checkbox"/>
+<label class="text-sm font-bold uppercase" for="add-pastry">Add Croissant (+$3.00)</label>
+</div>
+<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
+<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
+</div>
+</div>
+<!-- Repeat Card 2 -->
+<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
+<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Hot cappuccino with heart art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVhNh83jKE7MeVoD42wrje3RV3Y5XvJZUekBgpyK3RU6AhUN_EfJieW3ginl0ZoLTAQA1PhVTbewgZxV0K4hFSubPkf-ZNwoLifXQo21QGrokHkTpWxLnNwjxxT-lpmLYRihfDbV5gB5dDBhHy2AThpk9451ocjlauOsHSdbRvrGomvMrnEo-If0o6INEWjzFo-NBADpAmN6YT6bi3W1YAy7e4NMEeOgQBpWwuZlcdeRHDZo0GXmCejieHWwYV4fFzpEO8qyTV-tTa"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-black uppercase">Dirty Chai Latte</h3>
+<span class="text-xl font-bold">$5.75</span>
+</div>
+<div class="space-y-4">
+<div>
+<span class="text-xs font-black uppercase block mb-2">Size</span>
+<div class="flex gap-2">
+<button class="neo-border px-3 py-1 text-xs font-bold">S</button>
+<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">M</button>
+<button class="neo-border px-3 py-1 text-xs font-bold">L</button>
+</div>
+</div>
+<div>
+<span class="text-xs font-black uppercase block mb-2">Temperature</span>
+<div class="flex gap-2">
+<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">HOT</button>
+<button class="neo-border px-2 py-1 text-[10px] font-bold">ICED</button>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2 border-y-3 border-black">
+<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry-2" type="checkbox"/>
+<label class="text-sm font-bold uppercase" for="add-pastry-2">Add Brownie (+$2.50)</label>
+</div>
+<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
+<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
+</div>
+</div>
+<!-- Repeat Card 3 -->
+<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
+<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Fruity hibiscus iced tea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEQZUvds0dkh0vK7Mx8p8nPSSx8Ou90vW9uwgEqQulpZOB0_H-P8bitx3ZdjSPV2q_RMDL8H2tub1vG2EkgW6LzHIdSqtFxEKwpVOYmuLGqi9-eygDmmkaG05mnSe8xiMzt3zPLFnYmvtedmfFj98kw5e9RzVmJujDfLgHCd35-SY-PKnLPsrd-LGK9mNbCxngeF5FU6xllNJuQ6MdqEyChd2x0Kui2KqNg4dQ_wECnI8Y8cmhG3Rjr6iVyfE9mgsnoABmCYxDAN26"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-black uppercase">Hibiscus Tea</h3>
+<span class="text-xl font-bold">$4.50</span>
+</div>
+<div class="space-y-4">
+<div>
+<span class="text-xs font-black uppercase block mb-2">Size</span>
+<div class="flex gap-2">
+<button class="neo-border px-3 py-1 text-xs font-bold">S</button>
+<button class="neo-border px-3 py-1 text-xs font-bold">M</button>
+<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">L</button>
+</div>
+</div>
+<div>
+<span class="text-xs font-black uppercase block mb-2">Sweetness</span>
+<div class="flex gap-2">
+<button class="neo-border px-2 py-1 text-[10px] font-bold">0%</button>
+<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">50%</button>
+<button class="neo-border px-2 py-1 text-[10px] font-bold">100%</button>
+</div>
+</div>
+<div class="flex items-center gap-3 py-2 border-y-3 border-black">
+<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry-3" type="checkbox"/>
+<label class="text-sm font-bold uppercase" for="add-pastry-3">Add Muffin (+$3.50)</label>
+</div>
+<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
+<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Space Grid Section -->
+<section class="py-20 bg-neo-beige border-b-3 border-black" id="space">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<h2 class="text-5xl font-black uppercase tracking-tighter mb-12">The Space</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="relative group aspect-square neo-border neo-shadow">
+<img class="w-full h-full object-cover" data-alt="Minimalist cafe interior with wood furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy42RriVlCssU5uW3CUzqG-SMvOy7RM4BhB2sepuKNyhHlOkfrgmZCAoEGL0c_Jkjwj1gTYY8hJaYPo6ZiCNquDGIOv5UGKFMyjEwKTc8iEihCjhPC0fUi-fUXRDz7cxR0Zt9Vdw7yEzKoBvNvO0k4oTfdtFQsYgyl1gP9MnAInXg3aONQ3PXjCdcgPC6NIwD7q2LEjiwzh7MS1yOVl8QPyKm3vKHp01-UwinN8FLFjW1-l4SFtMS2ktJv2ZgiwpNrs-N4A_Keu3d7"/>
+<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Main Hall</div>
+</div>
+<div class="relative group aspect-[3/4] md:aspect-square neo-border neo-shadow md:translate-y-8">
+<img class="w-full h-full object-cover" data-alt="Quiet corner for working with desk and lamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-vSQHkBYWSZpm3rQ6iKmG7uGR6hfEuJcr5to5A3_4HI2X7jBoAF73Acbohz4eEgMNioDJR3nMr3qVyzwZxmeIBzVV-ebqAwHdmOlhejz8IUYT53DBojPMjoykw4Oo2AMPvU2YLHxwH_XjQ_TjXXKATYLSsXcoqjpF5plTPGJCh6VCOnKiUAbpmMNEzbFu4yBW_3IXFnp2O2BDAohqLzNxaK7XlJ8ecH6EJj48PvFcDJSkJQz04biJTLzLSxjLzG5Bkbfp7vhiy0HD"/>
+<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Study Corner</div>
+</div>
+<div class="relative group aspect-square neo-border neo-shadow">
+<img class="w-full h-full object-cover" data-alt="Brewing station with professional coffee equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARM1rmKE-FW2RNVtqc1MOk1ery3miz5ZyH87S1EHKbK_h7DoQSXR929SMN80vlWEO_6Wc9RtNTTDtBXJQ36_BCjI6lBF5RUjjIOmHwqNP_VnRib0HYleMJFtdwfHFphS0msww8bFsH2gV1GUPYusXdOiyADEARp4TK4ncFiFtbUuPyAFbY_ujrPo3YRe2xcdBMeGPwtwJ4-MnXQ_M8kdjYz3JqzPhI4-HMpAphmZ6zMvh3WfVFHCnaMwdykvJLwydPAujKaBfuqkY1"/>
+<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Brew Station</div>
+</div>
+<div class="relative group aspect-[3/4] md:aspect-square neo-border neo-shadow md:translate-y-8">
+<img class="w-full h-full object-cover" data-alt="Outdoor seating with plants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUSO-_9ZHPTp0YdRbhSnwCoPKKX1BQtoJNLX40AjN9QrRfXd4zdVJkfftrtHUVVx8q_y8bXqSyoaf7dYXt0nZWkeWAvL8xkVMVRKONzJ5Ed6jX5j0DTw16vZLXZgbSlcvZ7PHnp09wO4Dfl-h8FaWnxz2hg9GMF_C-H_ORhk54lDL9R6alzPlum5NQow-OiIaZPBtDL767Hj_OSKxJECFK1n6rsw5ImIoiE0AcSHA-G5X58mrbzb9uQIKGKjDtPbnyfoWROI0FmIuN"/>
+<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Outdoor Patio</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Events Section -->
+<section class="py-20 bg-primary/10 border-b-3 border-black px-4 md:px-8" id="events">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-5xl font-black uppercase tracking-tighter mb-12">Upcoming Events</h2>
+<div class="flex flex-col gap-8">
+<!-- Event Card 1 -->
+<div class="bg-neo-green neo-border neo-shadow-lg flex flex-col md:flex-row overflow-hidden">
+<div class="md:w-1/4 p-8 border-b-3 md:border-b-0 md:border-r-3 border-black flex flex-col justify-center items-center bg-white">
+<span class="text-6xl font-black">24</span>
+<span class="text-xl font-bold uppercase tracking-widest">OCT</span>
+</div>
+<div class="flex-1 p-8 space-y-4">
+<h3 class="text-3xl font-black uppercase">Manual Brew Workshop</h3>
+<p class="font-bold">Learn the art of the perfect V60 pour-over from our head barista. Limited seats available.</p>
+<div class="flex items-center gap-4 pt-4">
+<span class="bg-black text-white px-4 py-1 text-sm font-bold">6:00 PM - 8:00 PM</span>
+<span class="font-black text-primary">$25.00</span>
+</div>
+</div>
+<div class="md:w-1/4 p-8 flex items-center justify-center">
+<button class="bg-black text-white px-8 py-4 font-black uppercase hover:bg-white hover:text-black transition-colors neo-border">Book Spot</button>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="bg-neo-beige neo-border neo-shadow-lg flex flex-col md:flex-row overflow-hidden">
+<div class="md:w-1/4 p-8 border-b-3 md:border-b-0 md:border-r-3 border-black flex flex-col justify-center items-center bg-white">
+<span class="text-6xl font-black">02</span>
+<span class="text-xl font-bold uppercase tracking-widest">NOV</span>
+</div>
+<div class="flex-1 p-8 space-y-4">
+<h3 class="text-3xl font-black uppercase">Vinyl Night: Jazz &amp; Beans</h3>
+<p class="font-bold">A curated evening of vintage jazz records and our signature cocktail-inspired coffee drinks.</p>
+<div class="flex items-center gap-4 pt-4">
+<span class="bg-black text-white px-4 py-1 text-sm font-bold">7:00 PM - 11:00 PM</span>
+<span class="font-black text-primary">FREE ENTRY</span>
+</div>
+</div>
+<div class="md:w-1/4 p-8 flex items-center justify-center">
+<button class="bg-black text-white px-8 py-4 font-black uppercase hover:bg-white hover:text-black transition-colors neo-border">RSVP Now</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-black text-white py-20 px-4 md:px-8" id="contact">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-2 space-y-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">coffee</span>
+<span class="text-4xl font-black tracking-tighter uppercase">Inazi Coffee</span>
+</div>
+<p class="text-xl max-w-sm text-slate-400">Defining the modern coffee experience with precision and character.</p>
+<div class="flex gap-4">
+<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">podcasts</span></a>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="text-xl font-black uppercase tracking-widest border-b-2 border-primary pb-2 inline-block">Location</h4>
+<div class="space-y-2 text-slate-400">
+<p>124 Industrial Way</p>
+<p>Brooklyn, NY 11201</p>
+<p class="pt-4 text-white font-bold">Mon - Fri: 7am - 8pm</p>
+<p class="text-white font-bold">Sat - Sun: 8am - 9pm</p>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="text-xl font-black uppercase tracking-widest border-b-2 border-primary pb-2 inline-block">Newsletter</h4>
+<p class="text-slate-400">Get brew guides and event invites.</p>
+<form class="space-y-4">
+<input class="w-full bg-slate-900 border-2 border-slate-700 px-4 py-3 text-white focus:border-primary focus:ring-0" placeholder="Email Address" type="email"/>
+<button class="w-full bg-primary text-black py-3 font-black uppercase">Join the List</button>
+</form>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-800 text-slate-500 text-sm flex flex-col md:flex-row justify-between gap-4">
+<p>© 2023 INAZI COFFEE ROASTERS. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8 uppercase font-bold tracking-widest">
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+<a href="#">Cookies</a>
+</div>
+</div>
+</footer>
+</body></html>
