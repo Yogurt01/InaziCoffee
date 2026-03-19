@@ -1,0 +1,15 @@
+:root {
+  /* Brand Guidelines / Theme Factory */
+  --color-bg-primary: #F5F7DC;
+  --color-bg-secondary: #EAF4D3;
+  --color-accent: #E07A5F;
+  --color-border: #000000;
+  
+  /* Neo-brutalism Structural Variables */
+  --border-width: 3px;
+  --shadow-offset: 5px;
+  
+  /* Typography Variables */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
