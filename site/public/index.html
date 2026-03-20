@@ -54,6 +54,8 @@
   </style>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="main.css">
+  <script type="module" src="js/cart.js"></script>
+  <script type="module" src="js/menu.js"></script>
   </head>
 <body class="bg-background-light font-display text-slate-900">
 <!-- Navigation -->
@@ -73,10 +75,10 @@
 <button class="bg-primary neo-border neo-shadow neo-shadow-active px-6 py-2 font-black uppercase text-sm">
                     Order Now
                 </button>
-<div class="relative bg-white neo-border p-2 cursor-pointer">
+<a href="checkout.html" class="relative bg-white neo-border p-2 cursor-pointer block">
 <span class="material-symbols-outlined">shopping_cart</span>
-<span class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-1.5 py-0.5 font-bold">3</span>
-</div>
+<span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-1.5 py-0.5 font-bold">0</span>
+</a>
 </div>
 </div>
 </nav>
@@ -155,115 +157,12 @@
 <div class="max-w-7xl mx-auto">
 <h2 class="text-5xl font-black uppercase tracking-tighter mb-8">The Full Menu</h2>
 <!-- Filters -->
-<div class="flex flex-wrap gap-4 mb-12">
-<button class="bg-primary neo-border px-8 py-2 font-black uppercase text-sm neo-shadow">Coffee</button>
-<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Tea</button>
-<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Freeze</button>
-<button class="bg-white neo-border px-8 py-2 font-black uppercase text-sm hover:neo-shadow transition-all">Pastry</button>
+<div id="menu-filters" class="flex flex-wrap gap-4 mb-12">
+    <!-- Populated by JS -->
 </div>
 <!-- Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-<!-- Card -->
-<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
-<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Iced americano on a minimal surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRRUhTFVD53Nik11944GvYfYGZZR6X-EBCEXk_6BUt1HwakbtByMPX3LzTvBmeHWTSCZ9njGPTEU1-81qQ6wUdlkOIuFAE_QtmBlWSEC7gWI5MX89ZdHmBqPzZVTn3h-4Srn5q5Do0eXTe4kUqvpvmo7DsHa0g6eQ7662IAiSNQz87MtPNx12Ma88uXofHD35daq4b2japrW_5oVp6TgaxiaVlC2ibhuD2ORcPDa0c9DnkM62w3zm5JM3vTaV2u9g-j6bukFGlcnjU"/>
-</div>
-<div class="flex justify-between items-start">
-<h3 class="text-2xl font-black uppercase">Iced Americano</h3>
-<span class="text-xl font-bold">$4.25</span>
-</div>
-<div class="space-y-4">
-<div>
-<span class="text-xs font-black uppercase block mb-2">Size</span>
-<div class="flex gap-2">
-<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">S</button>
-<button class="neo-border px-3 py-1 text-xs font-bold hover:bg-black hover:text-white">M</button>
-<button class="neo-border px-3 py-1 text-xs font-bold hover:bg-black hover:text-white">L</button>
-</div>
-</div>
-<div>
-<span class="text-xs font-black uppercase block mb-2">Ice Level</span>
-<div class="flex gap-2">
-<button class="neo-border px-2 py-1 text-[10px] font-bold">NONE</button>
-<button class="neo-border px-2 py-1 text-[10px] font-bold">LESS</button>
-<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">NORMAL</button>
-</div>
-</div>
-<div class="flex items-center gap-3 py-2 border-y-3 border-black">
-<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry" type="checkbox"/>
-<label class="text-sm font-bold uppercase" for="add-pastry">Add Croissant (+$3.00)</label>
-</div>
-<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
-<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
-</div>
-</div>
-<!-- Repeat Card 2 -->
-<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
-<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Hot cappuccino with heart art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVhNh83jKE7MeVoD42wrje3RV3Y5XvJZUekBgpyK3RU6AhUN_EfJieW3ginl0ZoLTAQA1PhVTbewgZxV0K4hFSubPkf-ZNwoLifXQo21QGrokHkTpWxLnNwjxxT-lpmLYRihfDbV5gB5dDBhHy2AThpk9451ocjlauOsHSdbRvrGomvMrnEo-If0o6INEWjzFo-NBADpAmN6YT6bi3W1YAy7e4NMEeOgQBpWwuZlcdeRHDZo0GXmCejieHWwYV4fFzpEO8qyTV-tTa"/>
-</div>
-<div class="flex justify-between items-start">
-<h3 class="text-2xl font-black uppercase">Dirty Chai Latte</h3>
-<span class="text-xl font-bold">$5.75</span>
-</div>
-<div class="space-y-4">
-<div>
-<span class="text-xs font-black uppercase block mb-2">Size</span>
-<div class="flex gap-2">
-<button class="neo-border px-3 py-1 text-xs font-bold">S</button>
-<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">M</button>
-<button class="neo-border px-3 py-1 text-xs font-bold">L</button>
-</div>
-</div>
-<div>
-<span class="text-xs font-black uppercase block mb-2">Temperature</span>
-<div class="flex gap-2">
-<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">HOT</button>
-<button class="neo-border px-2 py-1 text-[10px] font-bold">ICED</button>
-</div>
-</div>
-<div class="flex items-center gap-3 py-2 border-y-3 border-black">
-<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry-2" type="checkbox"/>
-<label class="text-sm font-bold uppercase" for="add-pastry-2">Add Brownie (+$2.50)</label>
-</div>
-<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
-<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
-</div>
-</div>
-<!-- Repeat Card 3 -->
-<div class="bg-white neo-border neo-shadow-lg p-6 space-y-4">
-<div class="aspect-square bg-neo-beige neo-border overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Fruity hibiscus iced tea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEQZUvds0dkh0vK7Mx8p8nPSSx8Ou90vW9uwgEqQulpZOB0_H-P8bitx3ZdjSPV2q_RMDL8H2tub1vG2EkgW6LzHIdSqtFxEKwpVOYmuLGqi9-eygDmmkaG05mnSe8xiMzt3zPLFnYmvtedmfFj98kw5e9RzVmJujDfLgHCd35-SY-PKnLPsrd-LGK9mNbCxngeF5FU6xllNJuQ6MdqEyChd2x0Kui2KqNg4dQ_wECnI8Y8cmhG3Rjr6iVyfE9mgsnoABmCYxDAN26"/>
-</div>
-<div class="flex justify-between items-start">
-<h3 class="text-2xl font-black uppercase">Hibiscus Tea</h3>
-<span class="text-xl font-bold">$4.50</span>
-</div>
-<div class="space-y-4">
-<div>
-<span class="text-xs font-black uppercase block mb-2">Size</span>
-<div class="flex gap-2">
-<button class="neo-border px-3 py-1 text-xs font-bold">S</button>
-<button class="neo-border px-3 py-1 text-xs font-bold">M</button>
-<button class="neo-border px-3 py-1 text-xs font-bold bg-black text-white">L</button>
-</div>
-</div>
-<div>
-<span class="text-xs font-black uppercase block mb-2">Sweetness</span>
-<div class="flex gap-2">
-<button class="neo-border px-2 py-1 text-[10px] font-bold">0%</button>
-<button class="neo-border px-2 py-1 text-[10px] font-bold bg-black text-white">50%</button>
-<button class="neo-border px-2 py-1 text-[10px] font-bold">100%</button>
-</div>
-</div>
-<div class="flex items-center gap-3 py-2 border-y-3 border-black">
-<input class="w-5 h-5 neo-border text-primary focus:ring-0" id="add-pastry-3" type="checkbox"/>
-<label class="text-sm font-bold uppercase" for="add-pastry-3">Add Muffin (+$3.50)</label>
-</div>
-<input class="w-full neo-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Add a note..." type="text"/>
-<button class="w-full bg-primary neo-border py-4 font-black uppercase neo-shadow neo-shadow-active">Add to Cart</button>
-</div>
-</div>
+<div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <!-- Populated by JS -->
 </div>
 </div>
 </section>

@@ -1,3 +1,6 @@
 # Ignore the folder
 skills/
-.stitch/
+# .stitch/
+pw.md
+.env
+agent_answer.md
