@@ -4,7 +4,8 @@ This document provides a comprehensive overview of the current technical state o
 
 ## Completed Modules
 
-### UI/UX
+### UI/UX Progress
+- **Status**: The Neo-brutalism UI is partially completed. Core pages like `index.html` (with the Coffee Splash reveal) and `login.html` are visually mapped out.
 - **Aesthetic**: Neo-brutalism
 - **Tokens**: 
   - Primary Background: `#F5F7DC` (Beige) / `#EAF4D3` (Light Green)
@@ -15,8 +16,8 @@ This document provides a comprehensive overview of the current technical state o
 
 ### Frontend
 - **Framework**: Vanilla HTML, CSS, JavaScript (ES6 Modules) + Tailwind CSS via CDN.
-- **Dynamic Rendering**: `site/public/js/menu.js` fetches `categories` and `products` from Supabase to dynamically render the grid and filters on `index.html`.
-- **State Management**: `site/public/js/cart.js` uses `localStorage` for the shopping cart to persist data across page navigations.
+- **Dynamic Rendering**: `site/js/menu.js` (to be updated) fetches `categories` and `products` from Supabase to dynamically render the grid and filters on `index.html`.
+- **State Management**: `site/js/cart.js` (to be updated) uses `localStorage` for the shopping cart to persist data across page navigations.
 
 ### Backend (Supabase)
 - **Table Relationships**:
@@ -33,8 +34,17 @@ This document provides a comprehensive overview of the current technical state o
 - **Loyalty Trigger**: A PL/pgSQL trigger `add_loyalty_point` automatically increments customer loyalty points (1 point per 10,000 VND equivalent) when an order's status transitions to `preparing`.
 
 ### Real-time Logic
-- **WebSocket Sync**: `checkout.js` subscribes to the `orders` table (filtered by its `order.id`) using `supabase.channel()`. When the Barista confirms the payment, it triggers an `UPDATE` event, and the customer is redirected to `success.html`.
-- **Barista Notification**: `barista.js` subscribes to `INSERT` events on the `orders` table. New orders play a short "Ding" audio (loaded via soundjay CDN) to notify the staff instantly.
+- **WebSocket Sync**: Checkout Flow subscribes to the `orders` table (filtered by its `order.id`) using `supabase.channel()`. When the Barista confirms the payment, it triggers an `UPDATE` event, and the customer is redirected to `success.html`.
+- **Barista Notification**: Barista dashboard subscribes to `INSERT` events on the `orders` table. New orders play a short "Ding" audio to notify the staff instantly.
+
+### Backend Blockers (Active Bug)
+- **Current Issue**: The "No staff profile found" error during login.
+- **Details**: Supabase Auth itself is working correctly, but the link/query to the `public.profiles` table is failing when retrieving the user's role.
+
+### Current Credentials
+The following test accounts have been created and provisioned in Supabase:
+- `admin@inazi.com`
+- `barista@inazi.com`
 
 ## Developer Notes
 When utilizing the `stitch-loop` patterns or tools in the `/skills` folder:

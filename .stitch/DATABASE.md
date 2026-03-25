@@ -86,7 +86,9 @@ Specific modifiers chosen for each individual order item.
 ### `profiles`
 An extension of Supabase `auth.users` to manage application-level roles.
 - `id`: uuid (Primary Key, references `auth.users`)
-- `role`: text (default: 'customer') - Values: `['admin', 'barista', 'customer']`
+- `full_name`: text (optional user's real name)
+- `role`: text (default: 'barista') - Values: `['admin', 'barista', 'customer']`
+- `created_at`: timestamptz (default: `now()`)
 
 **Row Level Security (RLS) Policies:**
 1. **Public/Customer**: Read-only access to `categories`, `products`, `product_options`. Permission to `INSERT` new `orders`.
@@ -99,3 +101,26 @@ An extension of Supabase `auth.users` to manage application-level roles.
 
 - **Loyalty Point Calculation (Trigger)**: When an order status updates to `done`, the system increments `loyalty_points` for the linked customer (e.g., 10,000 VND = 1 point).
 - **Realtime Pipeline**: The `orders` table is enabled for **Supabase Realtime** to feed the Barista Dashboard instantly upon new orders.
+
+---
+
+## 6. Operational & Booking Data
+
+### `inventory`
+Manages supplies and ingredient stock thresholds.
+- `id`: uuid (Primary Key, default: `uuid_generate_v4()`)
+- `item_name`: text (not null)
+- `quantity`: int (default: 0)
+- `unit`: text (e.g., 'kg', 'liters', 'pcs')
+- `min_stock_level`: int (default: 5)
+
+### `bookings`
+Handles table reservations and special events.
+- `id`: uuid (Primary Key, default: `uuid_generate_v4()`)
+- `customer_name`: text
+- `phone_number`: text
+- `booking_type`: text - Values: `['table', 'event']`
+- `scheduled_at`: timestamptz
+- `guest_count`: int
+- `notes`: text
+- `status`: text (default: 'confirmed')

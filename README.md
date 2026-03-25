@@ -1,5 +1,8 @@
 # Inazi Coffee
 
+> **⚠️ PROJECT STATUS: PAUSED**  
+> *Active development has been suspended. Please refer to STATUS.md and FUTURE_ROADMAP.md before resuming.*
+
 Inazi Coffee is a modern, neo-brutalist web application combining a sleek digital menu with a fully functional, real-time ordering and barista management system.
 
 ## 🚀 Features
@@ -11,9 +14,21 @@ Inazi Coffee is a modern, neo-brutalist web application combining a sleek digita
 - **Neo-brutalism UX**: Striking visual aesthetics focused on solid black borders, drop shadows, and high contrast.
 
 ## 🛠️ Tech Stack
-- **Frontend**: HTML5, CSS3, Vanilla ES6 JavaScript, Tailwind CSS (via CDN).
-- **Backend / Database**: Supabase (PostgreSQL).
+- **Frontend Core**: Vanilla HTML / CSS / JS (ES6 Modules) - *No Build Tools!*
+- **Styling**: Tailwind CSS (via CDN) & Custom Neo-brutalism CSS (`theme.css` / `main.css`).
+- **Backend & Database**: Supabase (PostgreSQL).
 - **Realtime**: Supabase Realtime (WebSockets).
+
+## 📁 Main Directory Structure
+```text
+/site/
+├── index.html       # Landing page & Menu
+├── login.html       # Staff Authentication
+├── admin.html       # Admin Analytics & Management Dashboard
+├── barista.html     # Real-time Order Management Console
+├── css/             # Stylesheets (theme.css, main.css)
+└── js/              # Client-side logic & Auth Guards
+```
 
 ## 🗄️ Database Schema Summary
 The architecture consists of interconnected tables enforcing strict integrity:
