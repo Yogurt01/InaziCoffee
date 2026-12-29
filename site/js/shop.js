@@ -5,9 +5,7 @@ export const SHOP = {
   hours: [[8, 21], [7, 20], [7, 20], [7, 20], [7, 20], [7, 20], [8, 21]],
 };
 
-export const money = n =>
-  n < 1000 ? `$${Number(n).toFixed(2)}` // rows from the first version of the menu were priced in dollars
-    : `${Number(n).toLocaleString('vi-VN')}đ`;
+export const money = n => `${Number(n || 0).toLocaleString('vi-VN')}đ`;
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 

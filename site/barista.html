@@ -16,6 +16,8 @@
 <div id="dashboard" hidden>
   <header class="top staff-top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>
     <b id="barista-name" style="margin-left:auto"></b>
+    <a class="btn" id="office-link" href="admin.html" hidden>Back office</a>
+    <button type="button" class="btn" id="stock-btn">Sold out</button>
     <button type="button" class="btn" id="test-audio">Test sound</button>
     <button type="button" class="btn" id="logout-btn">Sign out</button>
   </header>
@@ -30,12 +32,12 @@
 <dialog class="sheet" id="proxy-modal" aria-labelledby="proxy-title">
   <button type="button" class="btn square close" id="close-proxy" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="sheet-body"><h2 id="proxy-title">Counter order</h2>
+    <p id="proxy-help"></p>
     <div class="opts" id="proxy-menu-grid"></div>
     <p class="error" id="proxy-error" role="alert" hidden></p>
-    <div class="sheet-foot"><span class="price" id="proxy-total" style="align-self:center">0đ</span><button type="button" class="btn go" id="proxy-submit">Place order</button></div>
+    <div class="sheet-foot" id="proxy-foot"><span class="price" id="proxy-total" style="align-self:center">0đ</span><button type="button" class="btn go" id="proxy-submit">Place order</button></div>
   </div>
 </dialog>
-<audio id="ding-audio" src="https://cdn.pixabay.com/audio/2021/08/04/audio_0625c1539c.mp3" preload="auto"></audio>
 <script type="module" src="js/barista.js"></script>
 </body>
 </html>

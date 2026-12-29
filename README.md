@@ -7,7 +7,7 @@ Inazi Coffee is a modern, neo-brutalist web application combining a sleek digita
 
 ## 🚀 Features
 - **Dynamic Menu**: 48 items in 10 categories, with search, filters, sizes, ice, sweetness, extras and notes.
-- **Demo Mode**: If Supabase can't be reached, the bundled menu loads and checkout runs as a demo. Force it with `?menu=demo`.
+- **Demo Mode**: Without Supabase, a full shop runs in the browser: orders reach the barista board, stock and reports. Force it with `?menu=demo`.
 - **Cart Management**: Persistent local shopping cart architecture.
 - **Real-time Checkout**: Customers place orders and wait seamlessly until the barista confirms their payment via WebSockets.
 - **Barista Console**: Live dashboard alerting staff to incoming orders with an audio "ding" and displaying immediate order details.
@@ -24,8 +24,8 @@ Inazi Coffee is a modern, neo-brutalist web application combining a sleek digita
 ```text
 /site/
 ├── index.html       # Landing page & Menu
-├── login.html       # Staff Authentication
-├── admin.html       # Admin Analytics & Management Dashboard
+├── login.html       # Role picker (demo) and staff sign-in
+├── admin.html       # Back office: reports, today, menu, stock, team, system
 ├── barista.html     # Real-time Order Management Console
 ├── css/             # Stylesheets (theme.css, main.css)
 └── js/              # art.js (drawings), menu-data.js (menu), store.js (loading), cart, checkout, staff pages
@@ -41,14 +41,31 @@ The architecture consists of interconnected tables enforcing strict integrity:
 ## 🏁 How to Run the Project
 
 1. **Clone the Repository** (or navigate to the project directory).
-2. **Database (optional)**: run `supabase/seed-menu.sql` once in the Supabase SQL editor to put the menu live. It hides products that are not on the new menu and lets orders store their options. After editing `site/js/menu-data.js`, regenerate it with `node scripts/build-seed.mjs`.
+2. **Database (optional)**: the site runs as a self-contained demo until Supabase is set up. To go live, run these in the Supabase SQL editor, in this order:
+   1. `supabase/seed-menu.sql`: the menu, option prices and starting stock. Hides products that are not on the new menu.
+   2. `supabase/roles.sql`: roles, access rules and the functions checkout uses. It replaces every existing policy on the shop's tables.
+
+   After editing `site/js/menu-data.js`, regenerate the first file with `node scripts/build-seed.mjs`.
 3. **Start a static server** on the `site` folder:
    ```bash
    npx serve site
    ```
 4. **Test the Flow**:
-   - **Customer View**: Open `http://localhost:3000/`. Browse the menu, add items, and proceed to checkout.
-   - **Barista View**: Open `http://localhost:3000/barista.html` in a separate tab or device to monitor and confirm live incoming orders.
+   - Open `http://localhost:3000/login.html` and pick a role. Order as a customer, then step behind the counter as the barista.
+
+## 👥 Roles
+| Role | Opens |
+| :--- | :--- |
+| Customer | Menu, cart, checkout, order tracker. No account. |
+| Barista | Barista board, counter orders, sold-out switch |
+| Manager | Today, menu and prices, stock, team (read only), barista board |
+| Owner | Everything a manager has, plus reports and changing roles |
+| Developer | System check and drawings. No customer or sales data. |
+
+`site/js/roles.js` decides what each role sees. `supabase/roles.sql` enforces it in the database.
+
+## 🚀 Deploy
+The site is static files in `site/`, with no build step. `vercel.json` points Vercel at that folder. On Netlify or Cloudflare Pages, leave the build command empty and publish `site`.
 
 ## 📄 Documentation Mapping
 For deeper technical dives, review the included handover documents:

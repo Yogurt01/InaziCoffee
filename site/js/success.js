@@ -1,4 +1,4 @@
-import { client } from './store.js';
+import { connect } from './db.js';
 import { describe, drawLine } from './cart.js';
 import { money, esc } from './shop.js';
 import { draw } from './art.js';
@@ -24,8 +24,7 @@ function show(status) {
   page.style.setProperty('--field', s.field);
   page.style.setProperty('--fill', s.fill);
   $('#track-title').textContent = s.title;
-  $('#track-note').textContent = s.note + (saved?.demo ? ' Demo order: the steps advance on their own.' : '')
-    + (saved?.optionsSaved === false ? ' Your size and extras didn’t reach the barista, so please mention them when you pay.' : '');
+  $('#track-note').textContent = s.note;
   document.querySelectorAll('.steps li').forEach((li, i) => {
     li.classList.toggle('done', i <= s.step);
     li.toggleAttribute('aria-current', i === s.step);
@@ -42,29 +41,16 @@ if (saved) {
   if (earned) { $('#loyalty').hidden = false; $('#loyalty').textContent = `+${earned} points once you’ve paid${saved.points != null ? `, on top of your ${saved.points}` : ''}.`; }
 }
 
-async function follow() {
-  const db = await client();
-  const read = async () => {
-    const { data } = await db.from('orders').select('status').eq('id', id).maybeSingle();
-    if (data) show(data.status);
-  };
-  db.channel(`order-${id}`)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: `id=eq.${id}` }, p => show(p.new.status))
-    .subscribe(status => { if (status === 'SUBSCRIBED') read(); });
-  await read();
-  // Covers phones that slept through the live update.
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) read(); });
-}
-
 if (!id) {
   $('#track-title').textContent = 'No order here yet.';
   $('#track-note').textContent = 'Pick something from the menu and it will show up on this page.';
 } else {
   show('pending');
-  if (saved?.demo) {
-    setTimeout(() => show('preparing'), 4000);
-    setTimeout(() => show('done'), 10000);
-  } else {
-    follow().catch(err => { console.error(err); $('#track-note').textContent = 'Live updates are offline. Listen for your number at the counter.'; });
+  const db = await connect();
+  db.watchOrder(id, show);
+  if (db.mode === 'demo') {
+    // Nobody is behind a demo counter, so let the visitor step behind it.
+    $('#demo-barista').hidden = false;
+    $('#demo-barista').addEventListener('click', () => db.enter('barista'));
   }
 }

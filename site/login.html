@@ -14,79 +14,21 @@
 <body>
 <header class="top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a><a class="btn" style="margin-left:auto" href="index.html#menu">Back to menu</a></header>
 <main class="gate">
-  <div class="gate-art alive"></div>
-  <div class="gate-form">
-    <h1>Staff sign in</h1>
+  <section class="gate-roles">
+    <h1>Pick a role</h1>
+    <p>Look around the demo shop as anyone on the team. Everything you change stays in this browser.</p>
+    <div id="roles"></div>
+  </section>
+  <section class="gate-form">
+    <h2>Staff sign in</h2>
     <form id="login-form">
       <p class="error" id="login-error" role="alert" hidden></p>
       <div><label class="label" for="login-email">Email</label><input class="field" id="login-email" type="email" autocomplete="username" required></div>
       <div><label class="label" for="login-password">Password</label><input class="field" id="login-password" type="password" autocomplete="current-password" required></div>
       <button class="btn go large" id="login-btn">Sign in</button>
     </form>
-  </div>
+  </section>
 </main>
-<script type="module">
-import { draw } from './js/art.js';
-import { PRODUCTS } from './js/menu-data.js';
-document.querySelector('.gate-art').innerHTML = draw(PRODUCTS[0].art);
-</script>
-<script type="module">
-import { supabase } from './lib/supabase.js';
-
-const form = document.getElementById('login-form');
-const emailInput = document.getElementById('login-email');
-const passwordInput = document.getElementById('login-password');
-const btn = document.getElementById('login-btn');
-const errBox = document.getElementById('login-error');
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  errBox.hidden = true;
-  btn.innerText = 'Signing in...';
-  btn.disabled = true;
-
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    errBox.innerText = error.message;
-    errBox.hidden = false;
-    btn.innerText = 'Sign in';
-    btn.disabled = false;
-    return;
-  }
-
-  // Fetch role from profiles
-  const { data: profile, error: profileError } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', data.user.id)
-    .single();
-
-  if (profileError || !profile) {
-    console.error('Profile fetch error:', profileError);
-    errBox.innerText = 'No staff profile found for this account.';
-    errBox.hidden = false;
-    await supabase.auth.signOut();
-    btn.innerText = 'Sign in';
-    btn.disabled = false;
-    return;
-  }
-
-  if (profile.role === 'admin') {
-    window.location.href = 'admin.html';
-  } else if (profile.role === 'barista') {
-    window.location.href = 'barista.html';
-  } else {
-    errBox.innerText = 'This account doesn’t have staff access.';
-    errBox.hidden = false;
-    await supabase.auth.signOut();
-    btn.innerText = 'Sign in';
-    btn.disabled = false;
-  }
-});
-</script>
+<script type="module" src="js/login.js"></script>
 </body>
 </html>

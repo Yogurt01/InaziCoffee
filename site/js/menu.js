@@ -176,10 +176,8 @@ list.addEventListener('click', e => {
 
 list.innerHTML = `<div class="group grid">${'<div class="skeleton"></div>'.repeat(4)}</div>`;
 menu = await loadMenu();
-if (menu.mode === 'live') {
-  // A cart filled while offline becomes a real order once its items exist in the database.
-  saveCart(getCart().map(i => { const p = find(i.product.id); return p && i.product.demo ? { ...i, product: { ...i.product, price: p.price, demo: undefined } } : i; }));
-}
+// Drop anything that sold out and refresh prices since the cart was filled.
+saveCart(getCart().flatMap(i => { const p = find(i.product.id); return p ? [{ ...i, product: { ...i.product, name: p.name, price: p.price } }] : []; }));
 render();
 const drinks = menu.products.filter(isDrink);
 hero(drinks, p => add(p, 1, defaults(p), '', $('.hero-cup .art')));

@@ -20,11 +20,11 @@ export function saveCart(cart) {
 // options: [{ name, value, price }]
 export function addToCart(product, quantity = 1, options = [], note = '') {
   const cart = getCart();
-  const { id, name, price, family, demo } = product;
+  const { id, name, price, family } = product;
   const same = i => i.product.id === id && (i.note || '') === note && JSON.stringify(i.options || []) === JSON.stringify(options);
   const line = cart.find(same);
   if (line) line.quantity += quantity;
-  else cart.push({ id: uuid(), product: { id, name, price, family, demo }, quantity, options, note });
+  else cart.push({ id: uuid(), product: { id, name, price, family }, quantity, options, note });
   saveCart(cart);
 }
 

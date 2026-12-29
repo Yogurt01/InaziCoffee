@@ -6,9 +6,9 @@ This document provides a comprehensive overview of the current technical state o
 
 ### Front end
 - Neo-brutalist redesign of every page: home, checkout, order tracker, staff sign-in, barista board, admin. See `.stitch/DESIGN.md`.
-- **Menu**: `store.js` reads `categories` and `products` from Supabase and matches drawings and tags by id, then name. If Supabase is down or empty it uses `menu-data.js` in demo mode.
-- **Cart**: `cart.js` keeps lines in `localStorage` with options as `{ name, value, price }`.
-- **Order options** (size, ice, sweetness, extras, note) are saved to `order_item_options`. This needs the policies in `supabase/seed-menu.sql`.
+- **Data**: every page goes through `db.js`. It uses Supabase once `menu_options` is readable (after both SQL files have run) and the in-browser shop in `demo.js` otherwise.
+- **Roles**: customer, barista, manager, owner, developer. `roles.js` for screens, `supabase/roles.sql` for access.
+- **Cart**: `cart.js` keeps lines in `localStorage` with options as `{ name, value, price }`. `place_order` works prices out again on the server.
 
 ### Backend (Supabase)
 - **Table Relationships**:
@@ -18,19 +18,15 @@ This document provides a comprehensive overview of the current technical state o
   - `orders` (1) -> (N) `order_items`
   - `products` (1) -> (N) `order_items`
 - **Validation**: The `customers` table enforces phone number formatting with the Regex `^0[0-9]{9}$` using a `CHECK` constraint and a corresponding RLS `INSERT` policy tailored for the `anon` role.
-- **RLS Policies**: 
-  - Public `SELECT` on products, categories, product_options, orders, order_items, customers.
-  - Anon `INSERT` on customers (enforcing regex) and orders, order_items.
-  - Anon `UPDATE` on orders (for the barista MVP).
+- **RLS Policies**: see `supabase/roles.sql`. Visitors can read the menu, place an order through `place_order` and follow it through `order_status`. Everything else needs a staff role.
 - **Loyalty Trigger**: A PL/pgSQL trigger `add_loyalty_point` automatically increments customer loyalty points (1 point per 10,000 VND equivalent) when an order's status transitions to `preparing`.
 
 ### Real-time Logic
-- **WebSocket Sync**: Checkout Flow subscribes to the `orders` table (filtered by its `order.id`) using `supabase.channel()`. After ordering, the customer goes straight to `success.html`, which follows the status live: `pending`, `preparing`, `done`.
+- **WebSocket Sync**: Checkout Flow subscribes to the `orders` table (filtered by its `order.id`) using `supabase.channel()`. After ordering, the customer goes straight to `success.html`, which checks the status every 4 seconds: `pending`, `preparing`, `done`.
 - **Barista Notification**: Barista dashboard subscribes to `INSERT` events on the `orders` table. New orders play a short "Ding" audio to notify the staff instantly.
 
-### Backend Blockers (Active Bug)
-- **Current Issue**: The "No staff profile found" error during login.
-- **Details**: Supabase Auth itself is working correctly, but the link/query to the `public.profiles` table is failing when retrieving the user's role.
+### Staff sign-in
+- The "No staff profile found" error came up because staff could not read `profiles`. `roles.sql` adds the missing read rule. Not yet confirmed against the live project.
 
 ### Current Credentials
 The following test accounts have been created and provisioned in Supabase:

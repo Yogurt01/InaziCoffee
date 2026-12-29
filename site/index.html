@@ -16,10 +16,10 @@
 <body>
 <script>
   // The intro plays once per visit.
-  if (!sessionStorage.inazi_intro && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+  try { if (!sessionStorage.inazi_intro && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
     sessionStorage.inazi_intro = 1;
     document.body.insertAdjacentHTML('afterbegin', '<div class="intro" aria-hidden="true"><i></i><i></i><i></i><i></i><b>INAZI</b></div>');
-  }
+  } } catch { /* storage is blocked: skip the intro */ }
 </script>
 <header class="top wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>

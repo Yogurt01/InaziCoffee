@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin · Inazi Coffee</title>
+<title>Back office · Inazi Coffee</title>
 <meta name="theme-color" content="#F5F7DC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,108 +15,15 @@
 <div class="loading" id="loading-screen">Checking your sign-in…</div>
 <div id="dashboard" hidden>
   <header class="top staff-top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>
-    <b id="admin-name" style="margin-left:auto"></b>
-    <a class="btn" href="barista.html">Barista board</a>
+    <b id="who" style="margin-left:auto"></b>
     <button type="button" class="btn" id="logout-btn">Sign out</button>
   </header>
-  <main class="wrap" style="padding-top:36px">
-    <h1 style="font-size:clamp(34px,4.6vw,60px)">Today at Inazi</h1>
-    <div class="stats">
-      <div>Revenue<b id="metric-revenue">—</b></div><div>Orders<b id="metric-orders">—</b></div>
-      <div>Busiest hour<b id="metric-peak">—</b></div><div>Top product<b id="metric-top">—</b></div>
-    </div>
-    <div class="duo">
-      <section class="panel" style="align-content:start"><h2>Revenue by hour</h2><div id="chart-hourly"></div></section>
-      <section class="panel" style="align-content:start"><h2>Items sold</h2><div id="chart-products"></div></section>
-    </div>
-    <h2 style="font-size:30px">Staff</h2>
-    <div class="table"><table><thead><tr><th>Name</th><th>Role</th><th>Joined</th></tr></thead><tbody id="staff-body"></tbody></table></div>
+  <nav class="rail office-tabs" id="tabs" aria-label="Back office"></nav>
+  <main class="wrap office">
+    <div class="office-head"><h1 id="title"></h1><p id="saved" role="status"></p></div>
+    <div id="view"></div>
   </main>
 </div>
-<script type="module">
-import { supabase } from './lib/supabase.js';
-import { guardRoute } from './js/auth-guard.js';
-import { esc, money } from './js/shop.js';
-
-(async () => {
-  const auth = await guardRoute(['admin']);
-  if (!auth) return;
-
-  document.getElementById('loading-screen').hidden = true;
-  document.getElementById('dashboard').hidden = false;
-  document.getElementById('admin-name').innerText = auth.profile.full_name || 'Admin';
-
-  document.getElementById('logout-btn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = 'index.html';
-  });
-
-  // --- Fetch Metrics ---
-  const start = new Date(); start.setHours(0, 0, 0, 0);
-  const end = new Date(start); end.setDate(end.getDate() + 1);
-
-  const { data: orders } = await supabase
-    .from('orders')
-    .select('total_amount, created_at, order_items(product_id, quantity, products(name))')
-    .gte('created_at', start.toISOString())
-    .lt('created_at', end.toISOString());
-
-  if (orders) {
-    const revenue = orders.reduce((s, o) => s + (o.total_amount || 0), 0);
-    document.getElementById('metric-revenue').innerText = money(revenue);
-    document.getElementById('metric-orders').innerText = orders.length;
-
-    // Peak Hour
-    const hourCounts = {};
-    orders.forEach(o => {
-      const h = new Date(o.created_at).getHours();
-      hourCounts[h] = (hourCounts[h] || 0) + 1;
-    });
-    const peakHour = Object.entries(hourCounts).sort((a, b) => b[1] - a[1])[0];
-    document.getElementById('metric-peak').innerText = peakHour ? peakHour[0] + ':00' : 'N/A';
-
-    // Top Product
-    const productCounts = {};
-    orders.forEach(o => {
-      (o.order_items || []).forEach(item => {
-        const name = item.products?.name || 'Unknown';
-        productCounts[name] = (productCounts[name] || 0) + item.quantity;
-      });
-    });
-    const topProduct = Object.entries(productCounts).sort((a, b) => b[1] - a[1])[0];
-    document.getElementById('metric-top').innerText = topProduct ? topProduct[0] : 'N/A';
-
-    // Hourly Revenue Chart
-    const hourlyRev = {};
-    orders.forEach(o => {
-      const h = new Date(o.created_at).getHours();
-      hourlyRev[h] = (hourlyRev[h] || 0) + (o.total_amount || 0);
-    });
-    buildBarChart('chart-hourly', hourlyRev, h => h + ':00', money);
-
-    // Product Chart
-    buildBarChart('chart-products', productCounts);
-  }
-
-  // --- Fetch Staff ---
-  const { data: staff } = await supabase.from('profiles').select('full_name, role, created_at');
-  const staffBody = document.getElementById('staff-body');
-  if (staff) {
-    staffBody.innerHTML = staff.map(s => `
-      <tr><td><b>${esc(s.full_name || '—')}</b></td><td>${esc(s.role)}</td><td>${new Date(s.created_at).toLocaleDateString('en-GB')}</td></tr>
-    `).join('');
-  }
-})();
-
-function buildBarChart(id, data, label = k => k, value = v => v) {
-  const el = document.getElementById(id);
-  // Hours read in order; products read from most to least sold.
-  const rows = Object.entries(data).sort((a, b) => id === 'chart-hourly' ? a[0] - b[0] : b[1] - a[1]).slice(0, 14);
-  const max = Math.max(...rows.map(r => r[1]));
-  el.innerHTML = rows.length ? rows.map(([k, v]) =>
-    `<div class="bar"><span>${esc(label(k))}</span><i style="width:${max ? (v / max) * 100 : 0}%"></i><span>${value(v)}</span></div>`).join('')
-    : '<p class="none">No orders yet today</p>';
-}
-</script>
+<script type="module" src="js/office.js"></script>
 </body>
 </html>
