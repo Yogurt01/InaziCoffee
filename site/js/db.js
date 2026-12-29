@@ -94,5 +94,22 @@ const liveDb = db => ({
   setStock: async (id, quantity) => must(await db.from('inventory').update({ quantity }).eq('id', id)),
   team: async () => must(await db.from('profiles').select('id, full_name, role, created_at').order('created_at')),
   setRole: async (id, role) => must(await db.from('profiles').update({ role }).eq('id', id)),
+  // The database only returns what the signed-in person may see: their own rows, or everyone's.
+  async shifts(from, to) {
+    const all = [];
+    for (let at = 0; ; at += 1000) {
+      const page = must(await db.from('shifts').select('id, profile_id, starts_at, ends_at').gt('ends_at', from.toISOString()).lt('starts_at', to.toISOString()).order('starts_at').order('id').range(at, at + 999));
+      all.push(...page);
+      if (page.length < 1000) return all;
+    }
+  },
+  addShift: async s => must(await db.from('shifts').insert(s)),
+  removeShift: async id => must(await db.from('shifts').delete().eq('id', id)),
+  rates: async () => must(await db.from('staff_pay').select('profile_id, hourly_rate')).map(r => ({ ...r, hourly_rate: Number(r.hourly_rate) })),
+  setRate: async (id, hourly_rate) => must(await db.from('staff_pay').upsert({ profile_id: id, hourly_rate })),
+  payments: async () => must(await db.from('wage_payments').select('id, profile_id, month, amount, paid_at').order('paid_at', { ascending: false }).limit(200)),
+  markPaid: async p => must(await db.from('wage_payments').insert(p)),
+  undoPaid: async id => must(await db.from('wage_payments').delete().eq('id', id)),
+  orderCard: async id => must(await db.rpc('order_card', { p_id: id })),
   counts: async () => must(await db.rpc('system_counts')),
 });

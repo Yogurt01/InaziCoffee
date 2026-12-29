@@ -13,13 +13,26 @@ update public.profiles set role = 'owner' where role = 'admin';
 alter table public.profiles add constraint profiles_role_check
   check (role in ('barista', 'manager', 'owner', 'developer', 'customer'));
 
+-- 1b. Roster, hourly pay and wages. Pay sits in its own table so managers can read the team without it.
+create table if not exists public.shifts (
+  id uuid primary key default gen_random_uuid(), profile_id uuid not null references public.profiles on delete cascade,
+  starts_at timestamptz not null, ends_at timestamptz not null,
+  check (ends_at > starts_at and ends_at <= starts_at + interval '16 hours'));
+create index if not exists shifts_time on public.shifts (starts_at);
+create table if not exists public.staff_pay (
+  profile_id uuid primary key references public.profiles on delete cascade, hourly_rate numeric not null check (hourly_rate > 0));
+create table if not exists public.wage_payments (
+  id uuid primary key default gen_random_uuid(), profile_id uuid not null references public.profiles on delete restrict,
+  month date not null check (extract(day from month) = 1), amount numeric not null check (amount >= 0),
+  paid_at timestamptz not null default now(), unique (profile_id, month));
+
 create or replace function public.app_role() returns text
 language sql stable security definer set search_path = '' as
 $$ select role from public.profiles where id = auth.uid() $$;
 
 -- 2. Start from a clean slate.
 do $$ declare p record; t text; begin
-  foreach t in array array['categories','products','menu_options','customers','orders','order_items','order_item_options','profiles','inventory'] loop
+  foreach t in array array['categories','products','menu_options','customers','orders','order_items','order_item_options','profiles','inventory','shifts','staff_pay','wage_payments'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t
@@ -59,6 +72,41 @@ grant select, update (quantity) on public.inventory to authenticated;
 create policy "Managers read stock" on public.inventory for select to authenticated using ((select public.app_role()) in ('manager', 'owner'));
 create policy "Managers count stock" on public.inventory for update to authenticated
   using ((select public.app_role()) in ('manager', 'owner')) with check (quantity >= 0);
+
+-- How much of each item goes in a day and what one unit costs, for "days left" and stock value.
+alter table public.inventory add column if not exists daily_use numeric check (daily_use >= 0);
+alter table public.inventory add column if not exists unit_cost numeric check (unit_cost >= 0);
+update public.inventory i set daily_use = coalesce(i.daily_use, v.used), unit_cost = coalesce(i.unit_cost, v.cost) from (values
+  ('Robusta beans', 1.1, 170000),
+  ('Arabica beans', 0.9, 290000),
+  ('Fresh milk', 5, 32000),
+  ('Oat milk', 1.2, 75000),
+  ('Condensed milk', 2, 25000),
+  ('Matcha powder', 0.15, 900000),
+  ('Tapioca pearls', 0.5, 60000),
+  ('Black tea', 0.3, 220000),
+  ('Oranges', 2.5, 35000),
+  ('Bánh mì rolls', 12, 4000),
+  ('Eggs', 10, 3500),
+  ('Cups with lids', 40, 1200)
+) as v(item, used, cost) where i.item_name = v.item;
+
+-- 6b. Shifts: you see yours, managers and owners plan everyone's.
+grant select, insert, delete on public.shifts to authenticated;
+create policy "Read own shifts" on public.shifts for select to authenticated using (profile_id = (select auth.uid()));
+create policy "Managers read shifts" on public.shifts for select to authenticated using ((select public.app_role()) in ('manager', 'owner'));
+create policy "Managers add shifts" on public.shifts for insert to authenticated with check ((select public.app_role()) in ('manager', 'owner'));
+create policy "Managers remove shifts" on public.shifts for delete to authenticated using ((select public.app_role()) in ('manager', 'owner'));
+
+-- 6c. Pay: you see yours, only owners see or change everyone's.
+grant select, insert, update on public.staff_pay to authenticated;
+create policy "Read own pay" on public.staff_pay for select to authenticated using (profile_id = (select auth.uid()));
+create policy "Owners set pay" on public.staff_pay for all to authenticated
+  using ((select public.app_role()) = 'owner') with check ((select public.app_role()) = 'owner');
+grant select, insert, delete on public.wage_payments to authenticated;
+create policy "Read own wages" on public.wage_payments for select to authenticated using (profile_id = (select auth.uid()));
+create policy "Owners pay wages" on public.wage_payments for all to authenticated
+  using ((select public.app_role()) = 'owner') with check ((select public.app_role()) = 'owner');
 
 -- 7. Doors for people who can't touch the tables.
 -- Customers place an order. Prices come from the database, never from the browser.
@@ -109,6 +157,12 @@ create or replace function public.order_status(p_id uuid) returns text
 language sql stable security definer set search_path = '' as
 $$ select status from public.orders where id = p_id $$;
 
+-- Their own card: the order's status and how many points they have. The order id is the key.
+create or replace function public.order_card(p_id uuid) returns jsonb
+language sql stable security definer set search_path = '' as
+$$ select jsonb_build_object('status', o.status, 'points', coalesce(c.loyalty_points, 0))
+   from public.orders o join public.customers c on c.id = o.customer_id where o.id = p_id $$;
+
 -- Baristas mark things sold out without being able to edit prices.
 create or replace function public.set_available(p_id uuid, p_on boolean) returns void
 language plpgsql security definer set search_path = '' as $$ begin
@@ -128,7 +182,7 @@ end $$;
 
 revoke execute on function public.app_role(), public.set_available(uuid, boolean), public.system_counts() from public, anon;
 grant execute on function public.app_role(), public.set_available(uuid, boolean), public.system_counts() to authenticated;
-grant execute on function public.place_order(text, text, text, text, jsonb), public.order_status(uuid) to anon, authenticated;
+grant execute on function public.place_order(text, text, text, text, jsonb), public.order_status(uuid), public.order_card(uuid) to anon, authenticated;
 
 -- The points trigger updates customers, which staff can no longer do directly.
 do $$ begin

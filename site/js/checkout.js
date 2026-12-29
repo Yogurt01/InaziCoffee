@@ -13,7 +13,11 @@ mountLines($('#cart-items-container'), cart => {
 const fail = text => { errorBox.textContent = text; errorBox.hidden = false; };
 
 // Keeps what the tracker page needs to draw the cup and the receipt.
-const remember = order => sessionStorage.setItem('inazi_order', JSON.stringify(order));
+const remember = order => {
+  sessionStorage.setItem('inazi_order', JSON.stringify(order));
+  // The customer's own card keeps their last orders on this device only.
+  try { localStorage.setItem('inazi_orders', JSON.stringify([{ ...order, at: Date.now() }, ...JSON.parse(localStorage.getItem('inazi_orders') || '[]')].slice(0, 20))); } catch { /* storage is full or blocked */ }
+};
 
 form.addEventListener('submit', async e => {
   e.preventDefault();

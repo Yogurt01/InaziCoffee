@@ -7,7 +7,7 @@ This document provides a comprehensive overview of the current technical state o
 ### Front end
 - Neo-brutalist redesign of every page: home, checkout, order tracker, staff sign-in, barista board, admin. See `.stitch/DESIGN.md`.
 - **Data**: every page goes through `db.js`. It uses Supabase once `menu_options` is readable (after both SQL files have run) and the in-browser shop in `demo.js` otherwise.
-- **Roles**: customer, barista, manager, owner, developer. `roles.js` for screens, `supabase/roles.sql` for access.
+- **Roles**: customer, barista, manager, owner, developer. `roles.js` for screens, `supabase/roles.sql` for access. Front pages are in `desk.js`, storeroom and face drawings in `shelf.js`, pay sums in `payroll.js`.
 - **Cart**: `cart.js` keeps lines in `localStorage` with options as `{ name, value, price }`. `place_order` works prices out again on the server.
 
 ### Backend (Supabase)

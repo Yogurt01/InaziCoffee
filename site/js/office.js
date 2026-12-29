@@ -5,6 +5,7 @@ import { loadMenu } from './store.js';
 import { CATEGORIES, PRODUCTS } from './menu-data.js';
 import { draw } from './art.js';
 import { money, esc } from './shop.js';
+import { deskViews } from './desk.js';
 
 const $ = s => document.querySelector(s);
 const view = $('#view'), tabs = $('#tabs');
@@ -13,7 +14,7 @@ if (pass && !ROLES[pass.me.role].tabs.some(t => t !== 'board')) location.replace
 else if (pass) start(pass);
 
 function start({ db, me }) {
-  const TITLES = { reports: 'Reports', today: 'Today', menu: 'Menu', stock: 'Stock', team: 'Team', board: 'Barista board', system: 'System', drawings: 'Drawings' };
+  const TITLES = { overview: 'Overview', shift: 'Today’s shift', mine: 'My shifts', reports: 'Money', today: 'Sales today', menu: 'Menu', stock: 'Storeroom', team: 'People and pay', roster: 'Roster', access: 'Who can do what', board: 'Barista board', system: 'System', drawings: 'Drawings' };
   const mine = ROLES[me.role].tabs;
   $('#loading-screen').hidden = true;
   $('#dashboard').hidden = false;
@@ -35,11 +36,14 @@ function start({ db, me }) {
   const columns = (rows, title) => {
     const max = Math.max(...rows.map(r => r.value), 1);
     const every = Math.ceil(rows.length / 8), top = rows.findIndex(r => r.value === max);
-    return `<div class="cols" role="img" aria-label="${esc(title)}">${rows.map((r, i) => `<div tabindex="0" data-tip="${esc(r.label)}: ${money(r.value)}"><b>${i === top && r.value ? short(r.value) : ''}</b><i style="height:${(r.value / max) * 100}%"></i><span>${i % every ? '' : esc(r.tick)}</span></div>`).join('')}</div>
+    return `<div class="cols" role="img" aria-label="${esc(title)}">${rows.map((r, i) => `<div tabindex="0" data-tip="${esc(r.label)}: ${money(r.value)}"><b>${i === top && r.value ? short(r.value) : ''}</b><i style="height:calc((100% - 48px) * ${(r.value / max).toFixed(4)})"></i><span>${i % every ? '' : esc(r.tick)}</span></div>`).join('')}</div>
       <details><summary>Show as a table</summary><div class="table"><table><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td><td>${money(r.value)}</td></tr>`).join('')}</tbody></table></div></details>`;
   };
 
+  document.body.dataset.role = me.role;
   const VIEWS = {
+    ...deskViews({ db, me, midnight, sold, sum, columns, bars, tally }),
+
     async today() {
       const orders = sold(await db.ordersSince(midnight()));
       const hours = Array.from({ length: 15 }, (_, i) => i + 7).map(h => ({ tick: `${h}h`, label: `${h}:00 to ${h + 1}:00`, value: sum(orders.filter(o => new Date(o.created_at).getHours() === h)) }));
@@ -78,32 +82,21 @@ function start({ db, me }) {
           <label class="tick"><input type="checkbox" name="on" ${p.available ? 'checked' : ''}> On the menu</label></form>`).join('')}</div>`).join('')}`;
     },
 
-    async stock() {
-      const items = await db.inventory();
-      const low = items.filter(i => i.quantity <= i.min_stock_level);
-      return `<p>${low.length ? `<b>Running low:</b> ${esc(low.map(i => i.item_name).join(', '))}` : 'Everything is above its reorder level.'}</p>
-        <div class="table"><table><thead><tr><th>Item</th><th>In stock</th><th>Reorder at</th></tr></thead><tbody>${items.map(i => `
-        <tr class="${i.quantity <= i.min_stock_level ? 'low' : ''}"><td><b>${esc(i.item_name)}</b>${i.quantity <= i.min_stock_level ? ' Low' : ''}</td>
-        <td><label class="sr" for="s-${esc(i.id)}">${esc(i.item_name)} in stock</label><input class="field qty-in" id="s-${esc(i.id)}" data-stock="${esc(i.id)}" type="number" min="0" step="1" value="${i.quantity}"> ${esc(i.unit)}</td><td>${i.min_stock_level} ${esc(i.unit)}</td></tr>`).join('')}</tbody></table></div>`;
-    },
-
-    async team() {
-      const people = await db.team(), edit = me.role === 'owner';
-      return `<p>${edit ? 'Choose what each person can open. You can’t change your own role.' : 'Only the owner can change roles.'}</p>
-        <div class="table"><table><thead><tr><th>Name</th><th>Role</th><th>Joined</th></tr></thead><tbody>${people.map(p => {
-        const role = p.role === 'admin' ? 'owner' : p.role;
-        return `<tr><td><b>${esc(p.full_name || 'No name')}</b></td><td>${edit && p.id !== me.id ? `<select class="field" data-person="${esc(p.id)}" aria-label="Role for ${esc(p.full_name)}">${STAFF.map(r => `<option value="${r}" ${r === role ? 'selected' : ''}>${ROLES[r].name}</option>`).join('')}</select>` : esc(ROLES[role]?.name || role)}</td><td>${new Date(p.created_at).toLocaleDateString('en-GB')}</td></tr>`;
-      }).join('')}</tbody></table></div>
-        <h2 class="sub">What each role can open</h2><div class="table"><table><thead><tr><th>Role</th><th>Opens</th></tr></thead><tbody>${STAFF.map(r => `<tr><td><b>${ROLES[r].name}</b></td><td>${ROLES[r].tabs.map(t => TITLES[t]).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
-    },
-
     async system() {
       const t = performance.now(), counts = await db.counts(), ms = Math.round(performance.now() - t);
-      const ids = new Set((await db.products()).map(p => p.id));
-      const missing = PRODUCTS.filter(p => !ids.has(p.id)).length;
-      return `${stats([['Back end', db.mode === 'live' ? 'Supabase' : 'Browser demo'], ['Answer time', `${ms} ms`], ['Menu in code', `${PRODUCTS.length} items`], ['Missing from database', missing]])}
-        <div class="table"><table><thead><tr><th>Table</th><th>Rows</th></tr></thead><tbody>${Object.entries(counts).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${Number(v).toLocaleString('vi-VN')}</td></tr>`).join('')}</tbody></table></div>
-        <p>${db.mode === 'live' ? 'Row counts only. Developers can’t read orders or customers.' : 'To go live, run seed-menu.sql and then roles.sql in Supabase.'}</p>
+      const rows = await db.products(), ids = new Set(rows.map(p => p.id));
+      const missing = PRODUCTS.filter(p => !ids.has(p.id)).length, unpriced = rows.filter(p => !(Number(p.price) > 0)).length;
+      const undrawn = PRODUCTS.filter(p => { try { return !draw(p.art).includes('<svg'); } catch { return true; } }).length;
+      const checks = [
+        [db.mode === 'live', 'Connected to Supabase', db.mode === 'live' ? 'Live data' : 'Running the browser demo. Run seed-menu.sql, then roles.sql.'],
+        [ms < 1000, 'Database answers quickly', `${ms} ms`],
+        [!missing, 'Menu matches the code', missing ? `${missing} items missing from the database` : `All ${PRODUCTS.length} items found`],
+        [!unpriced, 'Every item has a price', unpriced ? `${unpriced} without one` : `${rows.length} checked`],
+        [!undrawn, 'Every item has a drawing', undrawn ? `${undrawn} failed to draw` : `${PRODUCTS.length} drawn`],
+      ];
+      return `<ul class="checks">${checks.map(([ok, name, note]) => `<li class="${ok ? 'ok' : ''}"><b>${ok ? 'Pass' : 'Look'}</b><span>${name}<small>${esc(note)}</small></span></li>`).join('')}</ul>
+        <h2 class="sub">Rows in each table</h2><div class="counts">${Object.entries(counts).map(([k, v]) => `<div><b>${Number(v).toLocaleString('vi-VN')}</b>${esc(k)}</div>`).join('')}</div>
+        <p>Counts only. Developers can’t read orders, customers or pay.</p>
         ${db.mode === 'demo' ? '<button type="button" class="btn" id="reset-demo" style="margin-top:20px">Reset demo data</button>' : ''}`;
     },
 
@@ -127,20 +120,32 @@ function start({ db, me }) {
     const d = e.target.closest('[data-days]');
     if (d) go(Number(d.dataset.days));
     if (e.target.closest('#reset-demo')) { db.reset(); go(); }
+    const act = e.target.closest('[data-pay], [data-unpay], [data-unshift]');
+    if (act) {
+      act.disabled = true;
+      const { pay, month, amount, unpay, unshift } = act.dataset;
+      save(() => pay ? db.markPaid({ profile_id: pay, month, amount: Number(amount) }) : unpay ? db.undoPaid(unpay) : db.removeShift(unshift), true).then(ok => { if (!ok) act.disabled = false; });
+    }
   });
   const say = (text, bad) => { const s = $('#saved'); s.textContent = text; s.classList.toggle('error', !!bad); };
+  const save = async (work, redraw) => {
+    try { await work(); say(`Saved at ${new Date().toLocaleTimeString('vi-VN')}`); if (redraw) go(); return true; }
+    catch (err) { say(`Not saved: ${err.message}`, true); return false; }
+  };
   view.addEventListener('change', async e => {
     const t = e.target, form = t.closest('[data-product]');
     if (!t.reportValidity()) return;
-    try {
-      if (form) await db.saveProduct(form.dataset.product, { price: Number(form.price.value), is_best_seller: form.best.checked, is_available: form.on.checked });
-      else if (t.dataset.stock) await db.setStock(t.dataset.stock, Math.max(0, Math.floor(Number(t.value) || 0)));
-      else if (t.dataset.person) await db.setRole(t.dataset.person, t.value);
-      else return;
-      say(`Saved at ${new Date().toLocaleTimeString('vi-VN')}`);
-      if (t.dataset.stock) go();
-    } catch (err) { say(`Not saved: ${err.message}`, true); }
+    if (form) save(() => db.saveProduct(form.dataset.product, { price: Number(form.price.value), is_best_seller: form.best.checked, is_available: form.on.checked }));
+    else if (t.dataset.stock) save(() => db.setStock(t.dataset.stock, Math.max(0, Math.floor(Number(t.value) || 0))), true);
+    else if (t.dataset.person) save(() => db.setRole(t.dataset.person, t.value));
+    else if (t.dataset.rate) save(() => db.setRate(t.dataset.rate, Number(t.value)), true);
   });
-  view.addEventListener('submit', e => e.preventDefault());
+  view.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.id !== 'add-shift') return;
+    const f = e.target.elements, at = time => new Date(`${f.date.value}T${time}`);
+    if (at(f.to.value) <= at(f.from.value)) return say('Not saved: the shift has to end after it starts.', true);
+    save(() => db.addShift({ profile_id: f.person.value, starts_at: at(f.from.value).toISOString(), ends_at: at(f.to.value).toISOString() }), true);
+  });
   go();
 }

@@ -54,13 +54,15 @@ The architecture consists of interconnected tables enforcing strict integrity:
    - Open `http://localhost:3000/login.html` and pick a role. Order as a customer, then step behind the counter as the barista.
 
 ## 👥 Roles
-| Role | Opens |
-| :--- | :--- |
-| Customer | Menu, cart, checkout, order tracker. No account. |
-| Barista | Barista board, counter orders, sold-out switch |
-| Manager | Today, menu and prices, stock, team (read only), barista board |
-| Owner | Everything a manager has, plus reports and changing roles |
-| Developer | System check and drawings. No customer or sales data. |
+| Role | Front page | Also opens |
+|---|---|---|
+| Customer | Menu | Cart, order tracker, points and past orders on this device (`card.html`) |
+| Barista | Order board | Own shifts, pay so far and payday |
+| Manager | Today's shift: who is on, what to order, sales so far | Roster, storeroom, menu and prices, sales, board |
+| Owner | Overview: revenue, storeroom, payday and the team | Reports, storeroom, people and pay, roster, menu, board |
+| Developer | System checks and row counts | Who can do what, drawings. No customer, sales or pay data |
+
+Wages are hours on the roster times the hourly rate. Payday is `SHOP.payday` in `site/js/shop.js`, the 5th of the next month.
 
 `site/js/roles.js` decides what each role sees. `supabase/roles.sql` enforces it in the database.
 

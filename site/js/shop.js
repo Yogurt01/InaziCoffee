@@ -3,6 +3,7 @@ export const SHOP = {
   timeZone: 'Asia/Ho_Chi_Minh',
   // [opens, closes] in 24-hour time, Sunday first.
   hours: [[8, 21], [7, 20], [7, 20], [7, 20], [7, 20], [7, 20], [8, 21]],
+  payday: 5, // day of the month when last month's wages are paid
 };
 
 export const money = n => `${Number(n || 0).toLocaleString('vi-VN')}đ`;

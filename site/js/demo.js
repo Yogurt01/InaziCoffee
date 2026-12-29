@@ -1,16 +1,30 @@
 // A complete shop in localStorage: orders placed here reach the demo barista board, stock and reports.
 import { CATEGORIES, PRODUCTS, optionGroups } from './menu-data.js';
-import { uuid } from './shop.js';
+import { uuid, SHOP } from './shop.js';
+import { hoursWorked, monthStart, monthKey } from './payroll.js';
 
-const KEY = 'inazi_demo_db', ROLE = 'inazi_demo_role';
+const KEY = 'inazi_demo_db2', ROLE = 'inazi_demo_role';
 const PEOPLE = { barista: 'Minh Anh', manager: 'Quốc Bảo', owner: 'Hà My', developer: 'Gia Huy' };
 const day = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
+// name, in stock, unit, reorder at, used a day, cost of one unit
 export const STOCK = [
-  ['Robusta beans', 14, 'kg', 6], ['Arabica beans', 5, 'kg', 6], ['Fresh milk', 32, 'liters', 15], ['Oat milk', 9, 'liters', 8],
-  ['Condensed milk', 24, 'cans', 10], ['Matcha powder', 2, 'kg', 2], ['Tapioca pearls', 7, 'kg', 3], ['Black tea', 6, 'kg', 2],
-  ['Oranges', 18, 'kg', 8], ['Bánh mì rolls', 40, 'pcs', 30], ['Eggs', 90, 'pcs', 60], ['Cups with lids', 420, 'pcs', 200],
+  ['Robusta beans', 14, 'kg', 6, 1.1, 170000], ['Arabica beans', 5, 'kg', 6, .9, 290000], ['Fresh milk', 32, 'liters', 15, 5, 32000], ['Oat milk', 9, 'liters', 8, 1.2, 75000],
+  ['Condensed milk', 24, 'cans', 10, 2, 25000], ['Matcha powder', 2, 'kg', 2, .15, 900000], ['Tapioca pearls', 7, 'kg', 3, .5, 60000], ['Black tea', 6, 'kg', 2, .3, 220000],
+  ['Oranges', 18, 'kg', 8, 2.5, 35000], ['Bánh mì rolls', 40, 'pcs', 30, 12, 4000], ['Eggs', 90, 'pcs', 60, 10, 3500], ['Cups with lids', 420, 'pcs', 200, 40, 1200],
 ];
+const RATES = { barista: 32000, b2: 30000, b3: 28000, manager: 45000 };
+
+// Last month, this month and the week ahead. Three baristas rotate and each gets a day off.
+function roster(now) {
+  const list = [], end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 8);
+  for (let d = new Date(now.getFullYear(), now.getMonth() - 1, 1), n = Math.round(d / 864e5); d < end; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), n++) {
+    const add = (profile_id, from, to) => list.push({ id: `sh${list.length}`, profile_id, starts_at: new Date(d.getFullYear(), d.getMonth(), d.getDate(), from).toISOString(), ends_at: new Date(d.getFullYear(), d.getMonth(), d.getDate(), to).toISOString() });
+    ['barista', 'b2', 'b3'].forEach((id, i) => { if ((n + i * 2) % 7) add(id, ...[[7, 14], [14, 21], [10, 17]][(n + i) % 3]); });
+    if (d.getDay()) add('manager', 8, 16);
+  }
+  return list;
+}
 
 // Same numbers every time for a given day, so the demo doesn't jump around.
 function random(seed) {
@@ -36,9 +50,13 @@ function build() {
       orders.push([uuid(), at.getTime(), 'done', lines.reduce((s, l) => s + l.p.price * l.q, 0), cash ? 'Cash' : 'QR', lines.map(l => [l.p.id, l.q])]);
     }
   }
+  const shifts = roster(now), last = monthStart(now, -1), current = monthStart(now);
+  // Last month is already paid once its payday has gone by.
+  const payments = now.getDate() > SHOP.payday ? Object.entries(RATES).map(([id, rate]) => ({ id: `p${id}`, profile_id: id, month: monthKey(last), amount: Math.round(hoursWorked(shifts, id, last, current) * rate), paid_at: new Date(now.getFullYear(), now.getMonth(), SHOP.payday, 17).toISOString() })) : [];
   return {
+    shifts, payments, rates: { ...RATES },
     day: day(now), history: orders, orders: [],
-    products: {}, stock: STOCK.map(([item_name, quantity, unit, min_stock_level], i) => ({ id: `s${i}`, item_name, quantity, unit, min_stock_level })),
+    products: {}, stock: STOCK.map(([item_name, quantity, unit, min_stock_level, daily_use, unit_cost], i) => ({ id: `s${i}`, item_name, quantity, unit, min_stock_level, daily_use, unit_cost })),
     points: {},
     team: [...Object.entries(PEOPLE).map(([role, full_name]) => ({ id: role, full_name, role })), { id: 'b2', full_name: 'Thảo Vy', role: 'barista' }, { id: 'b3', full_name: 'Đức Long', role: 'barista' }]
       .map((t, i) => ({ ...t, created_at: new Date(now.getTime() - (320 - i * 41) * 864e5).toISOString() })),
@@ -111,5 +129,14 @@ export const demoDb = {
   setStock: async (id, quantity) => change(d => { d.stock.find(s => s.id === id).quantity = quantity; }),
   team: async () => load().team,
   setRole: async (id, role) => change(d => { d.team.find(t => t.id === id).role = role; }),
+  shifts: async (from, to) => load().shifts.filter(s => new Date(s.ends_at) > from && new Date(s.starts_at) < to),
+  addShift: async s => change(d => { d.shifts.push({ id: uuid(), ...s }); }),
+  removeShift: async id => change(d => { d.shifts = d.shifts.filter(s => s.id !== id); }),
+  rates: async () => Object.entries(load().rates).map(([profile_id, hourly_rate]) => ({ profile_id, hourly_rate })),
+  setRate: async (id, rate) => change(d => { d.rates[id] = rate; }),
+  payments: async () => load().payments,
+  markPaid: async p => change(d => { d.payments.push({ id: uuid(), paid_at: new Date().toISOString(), ...p }); }),
+  undoPaid: async id => change(d => { d.payments = d.payments.filter(p => p.id !== id); }),
+  orderCard: async id => { const d = load(), o = d.orders.find(x => x.id === id); return o ? { status: o.status, points: d.points[o.phone] || 0 } : null; },
   counts: async () => { const d = load(); return { categories: CATEGORIES.length, products: PRODUCTS.length, orders: d.history.length + d.orders.length, inventory: d.stock.length, profiles: d.team.length }; },
 };

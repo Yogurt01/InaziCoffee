@@ -10,7 +10,7 @@ function start({ db, me }) {
   $('loading-screen').hidden = true;
   $('dashboard').hidden = false;
   $('barista-name').textContent = me.name || 'Barista';
-  $('office-link').hidden = !can(me.role, 'today');
+  $('office-link').textContent = can(me.role, 'menu') ? 'Back office' : 'My shifts';
   $('logout-btn').addEventListener('click', async () => { await db.signOut(); location.href = 'login.html'; });
 
   // A two-note bell made on the spot, so there is no sound file to load.
