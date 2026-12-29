@@ -1,126 +1,37 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              colors: {
-                "primary": "#e07d61", // Adjusted to match user's #E07A5F request via theme name
-                "background-light": "#F5F7DC",
-                "background-dark": "#201512",
-              },
-              fontFamily: {
-                "display": ["Space Grotesk"]
-              },
-              borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
-            },
-          },
-        }
-      </script>
-<style>
-        .neo-shadow {
-            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
-        }
-        .neo-shadow-lg {
-            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
-        }
-        .neo-border {
-            border: 3px solid #000000;
-        }
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-    </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/main.css">
-  <script type="module" src="js/success.js"></script>
-  </head>
-<body class="bg-background-light text-slate-900 min-h-screen">
-<div class="max-w-2xl mx-auto px-4 py-8">
-<header class="flex items-center justify-between mb-12 p-4 neo-border bg-white neo-shadow">
-<div class="flex items-center gap-3">
-<div class="bg-primary p-2 neo-border">
-<span class="material-symbols-outlined text-black font-bold block">coffee</span>
-</div>
-<h2 class="text-2xl font-bold tracking-tight uppercase">Inazi Coffee</h2>
-</div>
-<div class="hidden sm:block">
-<span class="text-sm font-bold uppercase border-b-2 border-black">EST. 2024</span>
-</div>
-</header>
-<main>
-<section class="text-center mb-12">
-<div class="inline-block bg-white neo-border neo-shadow-lg p-6 mb-8 transform -rotate-2">
-<span class="material-symbols-outlined text-primary text-7xl">check_circle</span>
-</div>
-<h1 class="text-4xl md:text-5xl font-black leading-none uppercase mb-4 tracking-tighter">
-                    Order Confirmed!<br/>Your coffee is being brewed.
-                </h1>
-<p class="text-lg font-medium opacity-80 italic">Hang tight, we're crafting perfection just for you.</p>
-</section>
-<div class="mb-12 bg-white neo-border neo-shadow-lg overflow-hidden">
-<div class="bg-primary neo-border-b p-4 border-b-[3px] border-black flex justify-between items-center">
-<span class="font-bold uppercase tracking-widest">Digital Receipt</span>
-<span id="order-id-display" class="font-bold">#INC-88291</span>
-</div>
-<div class="p-6">
-<div class="w-full h-48 bg-slate-200 mb-6 neo-border overflow-hidden">
-<div class="w-full h-full bg-cover bg-center" data-alt="A steaming cup of fresh artisan coffee on a wooden table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCALSEcG1ARgoqv3A7V76jSALkx0Sb4BMLf4swPDZRzYCRReYCSkoNj8oz0iJ8KV2v-DGK1WwIS78NNHDbC0ccYbJRZd_ysRjq-ric74rH_cx4OGoJ02XEJLAEiyo79kFkUcutkxzPxl3cuquMtudKFEQH4VxkPisFgEeGkyWzjlwDvmT3WAnj6eXWZNBs3h2PADpJYywxGyqck4pZBYNos-8g5kFD1aA870-WZEwcAECcVth-OFqLTQXUYq8LoSg_u5Phb2SMt0vFO')">
-</div>
-</div>
-<div class="space-y-4">
-<div class="flex justify-between items-center py-2 border-b-2 border-black border-dashed">
-<span class="text-lg font-bold uppercase">Iced Americano - L</span>
-<span class="text-lg font-bold">$4.50</span>
-</div>
-<div class="flex justify-between items-center py-2 border-b-2 border-black border-dashed">
-<span class="text-lg font-bold uppercase">Sweet Pastry</span>
-<span class="text-lg font-bold">$8.00</span>
-</div>
-<div class="flex justify-between items-center pt-6">
-<span class="text-2xl font-black uppercase tracking-tighter">Total Amount</span>
-<span class="text-3xl font-black">$12.50</span>
-</div>
-<div id="loyalty-points-container" class="mt-4 p-4 bg-primary/20 neo-border hidden text-center">
-    <p class="font-bold text-sm uppercase">Loyalty Points Earned: <span id="earned-points" class="font-black text-xl">0</span></p>
-    <p class="font-bold text-sm uppercase mt-1">Total Points Balance: <span id="total-points" class="font-black text-xl">0</span></p>
-</div>
-</div>
-</div>
-<div class="bg-background-light p-4 border-t-[3px] border-black flex items-center gap-4 mt-6">
-<span class="material-symbols-outlined">local_shipping</span>
-<p class="text-sm font-bold uppercase">Estimated Pickup: 10-15 Minutes</p>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
-<a href="index.html" class="block text-center bg-primary text-black neo-border neo-shadow py-4 px-6 font-black text-xl uppercase hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                    Back to Home
-                </a>
-<button onclick="window.print()" class="bg-white neo-border neo-shadow py-4 px-6 font-black text-xl uppercase hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                    Print Invoice
-                </button>
-</div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order · Inazi Coffee</title>
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/success.js"></script>
+</head>
+<body>
+<header class="top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a><a class="btn" style="margin-left:auto" href="index.html#menu">Back to menu</a></header>
+<main class="track">
+  <div class="page wrap">
+    <h1 id="track-title" role="status">Order sent</h1>
+    <section>
+      <div class="track-cup alive" id="track-cup"></div>
+      <ol class="steps" style="margin:0;padding:0;list-style:none"><li>Pay at the counter</li><li>Brewing</li><li>Ready</li></ol>
+      <p id="track-note" style="margin-top:16px"></p>
+    </section>
+    <section>
+      <div class="receipt">
+        <p class="sum"><span>Order</span><span class="price" id="order-id-display"></span></p>
+        <ul id="receipt-lines"></ul>
+        <p class="sum" id="receipt-total"></p>
+        <p id="loyalty" hidden></p>
+      </div>
+      <button type="button" class="btn wide" style="margin-top:34px" onclick="print()">Print receipt</button>
+    </section>
+  </div>
 </main>
-<footer class="border-t-3 border-black pt-8 text-center">
-<div class="flex justify-center gap-8 mb-4">
-<span class="material-symbols-outlined text-3xl">share</span>
-<span class="material-symbols-outlined text-3xl">star</span>
-<span class="material-symbols-outlined text-3xl">location_on</span>
-</div>
-<p class="font-bold uppercase tracking-widest text-sm">© 2024 Inazi Coffee Roasters • All Rights Reserved</p>
-</footer>
-</div>
-</body></html>
+</body>
+</html>

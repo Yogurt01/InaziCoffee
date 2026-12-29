@@ -1,166 +1,80 @@
-import { supabase } from '../lib/supabase.js';
-import { getCart, saveCart, emptyCart } from './cart.js';
+import { client } from './store.js';
+import { getCart, emptyCart, cartTotal, unitPrice, mountLines } from './cart.js';
+import { money, uuid } from './shop.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-    const cartContainer = document.getElementById('cart-items-container');
-    const totalEl = document.getElementById('cart-total-price');
-    const orderBtn = document.getElementById('place-order-btn');
-    const phoneInput = document.getElementById('checkout-phone');
-    const nameInput = document.getElementById('checkout-name');
+const $ = s => document.querySelector(s);
+const form = $('#checkout-form'), btn = $('#place-order-btn'), errorBox = $('#checkout-error'), phone = $('#checkout-phone');
 
-    let processing = false;
+mountLines($('#cart-items-container'), cart => {
+  $('#cart-total-price').textContent = money(cartTotal(cart));
+  btn.disabled = !cart.length;
+});
 
-    function renderCart() {
-        if (!cartContainer) return;
-        const cart = getCart();
-        let total = 0;
+const fail = text => { errorBox.textContent = text; errorBox.hidden = false; };
 
-        if (cart.length === 0) {
-            cartContainer.innerHTML = '<p class="p-4 font-bold text-slate-500">Your cart is empty.</p>';
-            totalEl.innerText = '$0.00';
-            orderBtn.disabled = true;
-            orderBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            return;
-        }
+// Keeps what the tracker page needs to draw the cup and the receipt.
+const remember = order => sessionStorage.setItem('inazi_order', JSON.stringify(order));
 
-        orderBtn.disabled = false;
-        orderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+async function send(cart, total, who) {
+  const db = await client();
+  let { data: customer, error } = await db.from('customers').select('*').eq('phone_number', who.phone).maybeSingle();
+  if (error) throw error;
+  if (!customer) {
+    ({ data: customer, error } = await db.from('customers').insert([{ phone_number: who.phone, full_name: who.name || 'Guest' }]).select().single());
+    if (error) throw error;
+  }
 
-        cartContainer.innerHTML = cart.map(item => {
-            const itemTotal = item.product.price * item.quantity;
-            total += itemTotal;
-            return `
-            <div class="flex items-center gap-4 bg-white p-4 neo-border neo-shadow">
-                <div class="size-20 neo-border overflow-hidden shrink-0 flex items-center justify-center bg-neo-beige">
-                    <span class="material-symbols-outlined text-4xl">local_cafe</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-display font-bold text-lg uppercase leading-none">${item.product.name}</h3>
-                    <p class="font-body text-slate-600 mt-1">$${item.product.price.toFixed(2)}</p>
-                </div>
-                <div class="flex items-center neo-border bg-[#f8f6f6]">
-                    <button class="size-10 font-bold border-r-3 border-black hover:bg-primary/20" onclick="window.updateQuantity('${item.id}', -1)">-</button>
-                    <span class="px-4 font-bold font-display">${item.quantity}</span>
-                    <button class="size-10 font-bold border-l-3 border-black hover:bg-primary/20" onclick="window.updateQuantity('${item.id}', 1)">+</button>
-                </div>
-            </div>
-            `;
-        }).join('');
+  const row = { customer_id: customer.id, total_amount: total, payment_method: who.pay, status: 'pending' };
+  if (who.table) row.table_number = who.table;
+  const { data: order, error: orderError } = await db.from('orders').insert([row]).select().single();
+  if (orderError) throw orderError;
 
-        totalEl.innerText = '$' + total.toFixed(2);
-    }
+  const items = cart.map(i => ({ id: uuid(), order_id: order.id, product_id: i.product.id, quantity: i.quantity, base_price: i.product.price }));
+  const { error: itemsError } = await db.from('order_items').insert(items);
+  if (itemsError) throw itemsError;
 
-    window.updateQuantity = (id, delta) => {
-        const cart = getCart();
-        const item = cart.find(i => i.id === id);
-        if (item) {
-            item.quantity += delta;
-            if (item.quantity <= 0) {
-                cart.splice(cart.indexOf(item), 1);
-            }
-            saveCart(cart);
-            renderCart();
-        }
-    };
+  const options = cart.flatMap((line, n) => [
+    ...(line.options || []).map(o => ({ order_item_id: items[n].id, option_name: o.name, option_value: o.value, price_modifier: o.price || 0 })),
+    ...(line.note ? [{ order_item_id: items[n].id, option_name: 'Note', option_value: line.note, price_modifier: 0 }] : []),
+  ]);
+  let optionsSaved = true;
+  if (options.length) {
+    const { error: optionsError } = await db.from('order_item_options').insert(options);
+    if (optionsError) { console.error(optionsError); optionsSaved = false; }
+  }
+  return { id: order.id, points: customer.loyalty_points, optionsSaved };
+}
 
-    renderCart();
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (btn.disabled) return;
+  errorBox.hidden = true;
+  const cart = getCart(), total = cartTotal(cart);
+  const who = {
+    phone: phone.value.replace(/[\s.-]/g, ''), name: $('#checkout-name').value.trim(),
+    table: $('#checkout-table').value.trim(), pay: form.elements.pay.value,
+  };
+  phone.toggleAttribute('aria-invalid', false);
+  if (!/^0\d{9}$/.test(who.phone)) {
+    fail('Enter a 10-digit phone number that starts with 0.');
+    phone.setAttribute('aria-invalid', 'true');
+    return phone.focus();
+  }
 
-    if (orderBtn) {
-        orderBtn.addEventListener('click', async () => {
-            if (processing) return;
-
-            const phone = phoneInput.value.trim();
-            const name = nameInput.value.trim();
-            
-            if (!phone) {
-                alert('Please enter your phone number. This is required for loyalty points.');
-                phoneInput.focus();
-                return;
-            }
-
-            processing = true;
-            orderBtn.innerText = "Processing...";
-
-            try {
-                // 1. Check or Create customer
-                let { data: customerData, error: customerError } = await supabase
-                    .from('customers')
-                    .select('*')
-                    .eq('phone_number', phone)
-                    .single();
-
-                if (customerError && customerError.code === 'PGRST116') {
-                    // Not found, create
-                    const { data: newCustomer, error: insertError } = await supabase
-                        .from('customers')
-                        .insert([{ phone_number: phone, full_name: name || 'Guest' }])
-                        .select()
-                        .single();
-                    
-                    if (insertError) throw insertError;
-                    customerData = newCustomer;
-                } else if (customerError) {
-                    throw customerError;
-                }
-
-                const cart = getCart();
-                const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
-
-                // 2. Insert Order
-                const { data: orderData, error: orderError } = await supabase
-                    .from('orders')
-                    .insert([{
-                        customer_id: customerData.id,
-                        total_amount: total,
-                        payment_method: 'QR',
-                        status: 'pending'
-                    }])
-                    .select()
-                    .single();
-
-                if (orderError) throw orderError;
-
-                // 3. Insert Order Items
-                const itemsToInsert = cart.map(item => ({
-                    order_id: orderData.id,
-                    product_id: item.product.id,
-                    quantity: item.quantity,
-                    base_price: item.product.price
-                }));
-
-                const { error: itemsError } = await supabase
-                    .from('order_items')
-                    .insert(itemsToInsert);
-
-                if (itemsError) throw itemsError;
-
-                // 4. Wait for Barista Confirmation
-                emptyCart();
-                orderBtn.innerText = "Awaiting Barista Confirmation...";
-                
-                supabase.channel(`order-${orderData.id}`)
-                  .on(
-                    'postgres_changes',
-                    {
-                      event: 'UPDATE',
-                      schema: 'public',
-                      table: 'orders',
-                      filter: `id=eq.${orderData.id}`
-                    },
-                    (payload) => {
-                      if (payload.new.status === 'preparing') {
-                         window.location.href = `success.html?order_id=${orderData.id}&points=${Math.floor(total/10000)}&total_points=${customerData.loyalty_points}`;
-                      }
-                    }
-                  )
-                  .subscribe();
-
-            } catch (err) {
-                console.error(err);
-                alert('Failed to place order: ' + err.message);
-                processing = false;
-                orderBtn.innerText = "Place Order";
-            }
-        });
-    }
+  btn.disabled = true;
+  btn.textContent = 'Sending order…';
+  const lines = cart.map(i => ({ ...i, unit: unitPrice(i) }));
+  try {
+    // Items from the bundled menu have no database rows behind them: run the same journey as a demo.
+    const demo = cart.some(i => i.product.demo);
+    const sent = demo ? { id: uuid() } : await send(cart, total, who);
+    remember({ ...sent, demo, lines, total });
+    emptyCart();
+    location.href = `success.html?order_id=${sent.id}`;
+  } catch (err) {
+    console.error(err);
+    fail(`The order didn’t go through. ${err.message || 'Check your connection'}. Your cart is still here, so try again.`);
+    btn.disabled = false;
+    btn.textContent = 'Place order';
+  }
 });

@@ -1,124 +1,37 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Inazi Coffee - Checkout</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#e07a5f",
-                        "background-light": "#f5f7dc",
-                        "background-dark": "#201512",
-                    },
-                    fontFamily: {
-                        "display": ["Space Grotesk", "sans-serif"],
-                        "body": ["Inter", "sans-serif"]
-                    },
-                    borderWidth: {
-                        '3': '3px',
-                    },
-                    boxShadow: {
-                        'neo': '4px 4px 0px 0px rgba(0,0,0,1)',
-                        'neo-lg': '8px 8px 0px 0px rgba(0,0,0,1)',
-                    },
-                    borderRadius: {
-                        "none": "0px",
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "0px",
-                    },
-                },
-            },
-        }
-    </script>
-<style>
-        * { border-radius: 0 !important; }
-        body { background-color: #f5f7dc; font-family: 'Inter', sans-serif; }
-        h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
-        .neo-border { border: 3px solid black; }
-        .neo-shadow { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
-        .neo-shadow-lg { box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }
-        .neo-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); }
-    </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/main.css">
-  <script type="module" src="js/cart.js"></script>
-  <script type="module" src="js/checkout.js"></script>
-  </head>
-<body class="bg-background-light text-slate-900 min-h-screen">
-<div class="max-w-2xl mx-auto p-4 md:p-8">
-<header class="flex items-center justify-between mb-12 neo-border bg-white p-4 neo-shadow">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-3xl font-bold">coffee</span>
-<h1 class="text-2xl font-bold font-display uppercase tracking-tighter">Inazi Coffee</h1>
-</div>
-<a class="font-display font-bold uppercase underline decoration-2 underline-offset-4 hover:text-primary transition-colors" href="index.html">Back to Menu</a>
-</header>
-<main class="space-y-8">
-<section>
-<h2 class="text-3xl font-bold font-display uppercase mb-6 italic">Cart Review</h2>
-<div id="cart-items-container" class="space-y-4 mb-4">
-    <!-- Populated by JS -->
-</div>
-<div class="bg-black text-white p-6 neo-border neo-shadow flex justify-between items-center mt-6">
-<span class="font-display text-2xl font-bold uppercase tracking-widest">Total</span>
-<span id="cart-total-price" class="font-display text-4xl font-black">$0.00</span>
-</div>
-</section>
-<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="bg-white p-6 neo-border neo-shadow">
-<h2 class="text-xl font-bold font-display uppercase mb-4 border-b-3 border-black pb-2">Customer Details</h2>
-<div class="space-y-4">
-<div class="flex flex-col gap-1">
-<label class="font-display font-bold text-sm uppercase">Full Name</label>
-<input id="checkout-name" class="neo-border p-3 focus:ring-0 focus:border-black font-body bg-transparent" placeholder="J. DOE" type="text"/>
-</div>
-<div class="flex flex-col gap-1">
-<label class="font-display font-bold text-sm uppercase">Phone Number</label>
-<input id="checkout-phone" class="neo-border p-3 focus:ring-0 focus:border-black font-body bg-transparent" placeholder="0123456789" type="tel"/>
-</div>
-</div>
-</div>
-<div class="bg-primary/20 p-6 neo-border neo-shadow flex flex-col items-center justify-center text-center">
-<h2 class="text-xl font-bold font-display uppercase mb-4">Scan to Pay</h2>
-<div class="bg-white p-4 neo-border mb-4">
-<div class="size-32 bg-slate-900 flex items-center justify-center p-2">
-<img class="w-full h-full invert" data-alt="A stylized QR code for payment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8EhrGcxOS9l6-NHkbosFP9XlHPqHs1VqEtNYwsZkd-UsGUZV-9HtkZ1wT0ROnsdJaYGFeZTmff_R8NMC56KvJOUwdcBU2VNvwUOPGf7n606TB2jSQeEeg9_vnYRnh3I1eA_8Uil_l6L-lxM7EmWJBAKXG60VkuYTdidbj4gwbeDLfsIlRmcyAtzmDRKVsD9LYkoeNq7b_egZfVo92W0246ipNTzAhyj_730YQAoUu1ciCPniM69so6bY7m350B-rTxwYqPu9yZgQs"/>
-</div>
-</div>
-<p class="font-body text-sm font-medium px-4">Use your banking app to scan and confirm payment instantly.</p>
-</div>
-</section>
-<button id="place-order-btn" class="w-full bg-primary text-black font-display text-3xl font-black uppercase py-6 neo-border neo-shadow-lg neo-button hover:bg-primary/90 transition-all mb-12">
-                Place Order
-            </button>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Inazi Coffee</title>
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/checkout.js"></script>
+</head>
+<body>
+<header class="top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a><a class="btn" style="margin-left:auto" href="index.html#menu">Back to menu</a></header>
+<main class="page wrap">
+  <h1>Check out</h1>
+  <section aria-label="Your order">
+    <ul class="lines" id="cart-items-container"></ul>
+    <p class="sum" style="padding-top:20px"><span>Total</span><span class="price" id="cart-total-price"></span></p>
+  </section>
+  <form class="panel" id="checkout-form" novalidate>
+    <h2>Who’s it for?</h2>
+    <div><label class="label" for="checkout-name">Name we call out</label><input class="field" id="checkout-name" autocomplete="name" maxlength="60"></div>
+    <div><label class="label" for="checkout-phone">Phone number</label><input class="field" id="checkout-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0901234567" aria-describedby="phone-help"><p id="phone-help">10 digits, starting with 0. You collect 1 point per 10.000đ.</p></div>
+    <div><label class="label" for="checkout-table">Table number, if you have one</label><input class="field" id="checkout-table" maxlength="10" autocomplete="off"></div>
+    <fieldset class="pay"><legend>Pay at the counter with</legend>
+      <label><input class="sr" type="radio" name="pay" value="QR" checked><span><b>Bank QR</b><br>Scan the code the barista shows you.</span></label>
+      <label><input class="sr" type="radio" name="pay" value="Cash"><span><b>Cash</b><br>Exact change is lovely, not required.</span></label>
+    </fieldset>
+    <p class="error" id="checkout-error" role="alert" hidden></p>
+    <button class="btn go large wide" id="place-order-btn">Place order</button>
+  </form>
 </main>
-<footer class="mt-16 border-t-3 border-black pt-8 pb-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-bold uppercase font-display">
-<div>© 2024 INAZI COFFEE CO.</div>
-<div class="flex gap-6">
-<a class="hover:underline" href="#">Privacy</a>
-<a class="hover:underline" href="#">Terms</a>
-<a class="hover:underline" href="#">Contact</a>
-</div>
-<div class="flex gap-4">
-<span class="material-symbols-outlined">payments</span>
-<span class="material-symbols-outlined">credit_card</span>
-<span class="material-symbols-outlined">account_balance_wallet</span>
-</div>
-</footer>
-</div>
-</body></html>
+</body>
+</html>

@@ -1,277 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inazi Coffee — Barista Console</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { "primary": "#E07A5F", "background-light": "#F5F7DC", "background-alt": "#EAF4D3" },
-          fontFamily: { "display": ["Space Grotesk"], "body": ["Inter"] },
-          borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px" },
-        },
-      },
-    }
-  </script>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/main.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barista board · Inazi Coffee</title>
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
 </head>
-<body class="bg-background-light font-display text-slate-900 min-h-screen">
-
-<!-- Loading State -->
-<div id="loading-screen" class="fixed inset-0 z-50 bg-background-light flex items-center justify-center">
-  <p class="text-3xl font-black uppercase animate-pulse">Verifying Access...</p>
-</div>
-
-<!-- Dashboard Content -->
-<div id="dashboard" class="hidden p-4 md:p-8">
-  <!-- Header -->
-  <header class="flex items-center justify-between mb-8 bg-white neo-border neo-shadow p-4">
-    <div class="flex items-center gap-3">
-      <div class="bg-primary p-2 neo-border">
-        <span class="material-symbols-outlined text-2xl font-bold">local_cafe</span>
-      </div>
-      <h1 class="text-2xl font-black tracking-tighter uppercase">Inazi Barista Console</h1>
-    </div>
-    <div class="flex items-center gap-3">
-      <span id="barista-name" class="font-bold text-sm uppercase"></span>
-      <span class="bg-green-400 border-[2px] border-black px-3 py-1 font-bold text-xs uppercase animate-pulse">⚡ LIVE</span>
-      <button id="test-audio" class="bg-white neo-border px-3 py-1 font-bold uppercase text-xs hover:bg-slate-100">🔊 Test</button>
-      <button id="logout-btn" class="bg-white neo-border px-4 py-2 font-bold uppercase text-xs hover:bg-red-100 transition-colors">Logout</button>
-    </div>
+<body class="staff">
+<div class="loading" id="loading-screen">Checking your sign-in…</div>
+<div id="dashboard" hidden>
+  <header class="top staff-top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>
+    <b id="barista-name" style="margin-left:auto"></b>
+    <button type="button" class="btn" id="test-audio">Test sound</button>
+    <button type="button" class="btn" id="logout-btn">Sign out</button>
   </header>
-
-  <!-- Two-Column Bento Grid -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-    <!-- Column A: Pending Payment -->
-    <section>
-      <h2 class="text-3xl font-black uppercase tracking-tighter mb-6 flex items-center gap-3">
-        <span class="bg-yellow-300 border-[2px] border-black px-3 py-1 font-bold text-sm" id="pending-count">0</span>
-        Pending Payment
-      </h2>
-      <div id="pending-orders" class="space-y-4">
-        <div class="bg-background-light neo-border p-8 text-center">
-          <p class="text-xl font-black uppercase text-slate-400">Waiting for orders...</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Column B: In Progress -->
-    <section>
-      <h2 class="text-3xl font-black uppercase tracking-tighter mb-6 flex items-center gap-3">
-        <span class="bg-green-400 border-[2px] border-black px-3 py-1 font-bold text-sm" id="preparing-count">0</span>
-        In Progress
-      </h2>
-      <div id="preparing-orders" class="space-y-4">
-        <div class="bg-background-alt neo-border p-8 text-center">
-          <p class="text-xl font-black uppercase text-slate-400">All clear!</p>
-        </div>
-      </div>
-    </section>
-  </div>
+  <main class="board wrap">
+    <h1 class="sr">Barista board</h1>
+    <p class="error" id="board-error" role="alert" style="grid-column:1/-1" hidden></p>
+    <section><h2><span class="count" id="pending-count">0</span>Waiting to pay</h2><div id="pending-orders" style="--field:#FFD23F"></div></section>
+    <section><h2><span class="count" id="preparing-count">0</span>Brewing</h2><div id="preparing-orders" style="--field:#CFE3A1"></div></section>
+  </main>
+  <button type="button" class="btn go large fab" id="fab-proxy">New counter order</button>
 </div>
-
-<!-- Proxy Order FAB -->
-<button id="fab-proxy" class="hidden fixed bottom-8 right-8 w-16 h-16 bg-primary neo-border shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-3xl font-black z-40 hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all">+</button>
-
-<!-- Proxy Order Modal -->
-<div id="proxy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-  <div class="bg-background-light neo-border shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full max-w-lg max-h-[80vh] overflow-y-auto">
-    <div class="flex items-center justify-between p-4 border-b-[3px] border-black bg-primary">
-      <h2 class="text-xl font-black uppercase">Proxy Order</h2>
-      <button id="close-proxy" class="bg-white neo-border px-3 py-1 font-bold text-sm">✕</button>
-    </div>
-    <div id="proxy-menu-grid" class="p-4 grid grid-cols-2 gap-3">
-      <!-- JS populated -->
-    </div>
-    <div class="p-4 border-t-[3px] border-black flex items-center justify-between">
-      <span id="proxy-total" class="text-2xl font-black">0đ</span>
-      <button id="proxy-submit" class="bg-primary text-black font-display font-black uppercase py-3 px-6 neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Place Order</button>
-    </div>
+<dialog class="sheet" id="proxy-modal" aria-labelledby="proxy-title">
+  <button type="button" class="btn square close" id="close-proxy" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="sheet-body"><h2 id="proxy-title">Counter order</h2>
+    <div class="opts" id="proxy-menu-grid"></div>
+    <p class="error" id="proxy-error" role="alert" hidden></p>
+    <div class="sheet-foot"><span class="price" id="proxy-total" style="align-self:center">0đ</span><button type="button" class="btn go" id="proxy-submit">Place order</button></div>
   </div>
-</div>
-
-<!-- Audio -->
+</dialog>
 <audio id="ding-audio" src="https://cdn.pixabay.com/audio/2021/08/04/audio_0625c1539c.mp3" preload="auto"></audio>
-
-<script type="module">
-import { supabase } from './lib/supabase.js';
-import { guardRoute } from './js/auth-guard.js';
-
-(async () => {
-  const auth = await guardRoute(['barista', 'admin']);
-  if (!auth) return;
-
-  document.getElementById('loading-screen').classList.add('hidden');
-  document.getElementById('dashboard').classList.remove('hidden');
-  document.getElementById('fab-proxy').classList.remove('hidden');
-  document.getElementById('fab-proxy').classList.add('flex');
-  document.getElementById('barista-name').innerText = auth.profile.full_name || 'Barista';
-
-  document.getElementById('logout-btn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = 'index.html';
-  });
-
-  const ding = document.getElementById('ding-audio');
-  document.getElementById('test-audio').addEventListener('click', () => { ding.currentTime = 0; ding.play(); });
-
-  // --- Render functions ---
-  function renderOrderCard(order, type) {
-    const itemsHtml = (order.order_items || []).map(i =>
-      `<li class="flex items-center gap-2 font-bold">
-        <span class="bg-black text-white px-2 py-0.5 text-xs border-[2px] border-black">${i.quantity}x</span>
-        ${i.products?.name || 'Item'}
-      </li>`
-    ).join('');
-
-    const actionBtn = type === 'pending'
-      ? `<button onclick="window._confirmPayment('${order.id}')" class="bg-primary text-black font-display font-black uppercase py-2 px-4 neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all text-sm">Confirm Payment</button>`
-      : `<button onclick="window._markComplete('${order.id}')" class="bg-white text-black font-display font-black uppercase py-2 px-4 neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all text-sm">Mark Complete ✓</button>`;
-
-    const bg = type === 'pending' ? 'bg-background-light' : 'bg-background-alt';
-    const badgeCls = type === 'pending' ? 'bg-yellow-300' : 'bg-green-400';
-    const badgeText = type === 'pending' ? 'Pending' : 'Preparing';
-    const shortId = order.id.substring(0, 6).toUpperCase();
-    const time = new Date(order.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-
-    return `
-      <div class="${bg} neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-5">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <h3 class="text-2xl font-black">#${shortId}</h3>
-            <p class="font-body text-sm text-slate-500">${time}</p>
-          </div>
-          <span class="${badgeCls} border-[2px] border-black px-2 py-1 font-bold text-xs uppercase">${badgeText}</span>
-        </div>
-        <p class="font-bold text-lg mb-1">${order.customers?.name || '—'}</p>
-        <p class="font-body text-sm text-slate-500 mb-3">${order.customers?.phone_number || ''}</p>
-        <ul class="mb-4 space-y-1">${itemsHtml}</ul>
-        <div class="flex items-center justify-between pt-3 border-t-[3px] border-black">
-          <span class="text-2xl font-black">${(order.total_amount || 0).toLocaleString()}đ</span>
-          ${actionBtn}
-        </div>
-      </div>`;
-  }
-
-  async function loadOrders() {
-    const { data: orders } = await supabase
-      .from('orders')
-      .select('*, customers(name, phone_number), order_items(quantity, products(name))')
-      .in('status', ['pending', 'preparing'])
-      .order('created_at', { ascending: true });
-
-    if (!orders) return;
-
-    const pending = orders.filter(o => o.status === 'pending');
-    const preparing = orders.filter(o => o.status === 'preparing');
-
-    document.getElementById('pending-count').innerText = pending.length;
-    document.getElementById('preparing-count').innerText = preparing.length;
-
-    const pendingEl = document.getElementById('pending-orders');
-    const preparingEl = document.getElementById('preparing-orders');
-
-    pendingEl.innerHTML = pending.length
-      ? pending.map(o => renderOrderCard(o, 'pending')).join('')
-      : '<div class="bg-background-light neo-border p-8 text-center"><p class="text-xl font-black uppercase text-slate-400">Waiting for orders...</p></div>';
-
-    preparingEl.innerHTML = preparing.length
-      ? preparing.map(o => renderOrderCard(o, 'preparing')).join('')
-      : '<div class="bg-background-alt neo-border p-8 text-center"><p class="text-xl font-black uppercase text-slate-400">All clear!</p></div>';
-  }
-
-  // --- Actions ---
-  window._confirmPayment = async (id) => {
-    await supabase.from('orders').update({ status: 'preparing' }).eq('id', id);
-    loadOrders();
-  };
-
-  window._markComplete = async (id) => {
-    await supabase.from('orders').update({ status: 'done' }).eq('id', id);
-    loadOrders();
-  };
-
-  // --- Real-time ---
-  supabase
-    .channel('barista-orders')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, (payload) => {
-      if (payload.eventType === 'INSERT') { ding.currentTime = 0; ding.play(); }
-      loadOrders();
-    })
-    .subscribe();
-
-  // --- Proxy Order Logic ---
-  const fabBtn = document.getElementById('fab-proxy');
-  const proxyModal = document.getElementById('proxy-modal');
-  const closeProxy = document.getElementById('close-proxy');
-  const proxyGrid = document.getElementById('proxy-menu-grid');
-  const proxyTotalEl = document.getElementById('proxy-total');
-  const proxySubmitBtn = document.getElementById('proxy-submit');
-  let proxyCart = {};
-
-  fabBtn.addEventListener('click', async () => {
-    proxyModal.classList.remove('hidden');
-    const { data: products } = await supabase.from('products').select('id, name, price');
-    if (!products) return;
-    proxyGrid.innerHTML = products.map(p => `
-      <button data-id="${p.id}" data-price="${p.price}" data-name="${p.name}"
-              class="proxy-item bg-white neo-border p-3 text-left hover:bg-background-alt transition-colors">
-        <p class="font-display text-sm font-bold uppercase">${p.name}</p>
-        <p class="font-body text-xs text-slate-500">${p.price.toLocaleString()}đ</p>
-      </button>`).join('');
-
-    proxyGrid.querySelectorAll('.proxy-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.id;
-        proxyCart[id] = proxyCart[id] || { name: btn.dataset.name, price: Number(btn.dataset.price), qty: 0 };
-        proxyCart[id].qty++;
-        btn.classList.add('bg-background-alt');
-        btn.classList.remove('bg-white');
-        const existing = btn.querySelector('.proxy-qty');
-        if (existing) existing.innerText = `x${proxyCart[id].qty}`;
-        else btn.insertAdjacentHTML('beforeend', `<span class="proxy-qty bg-green-400 border-[2px] border-black px-2 py-0.5 font-bold text-xs uppercase mt-1 inline-block">x${proxyCart[id].qty}</span>`);
-        updateProxyTotal();
-      });
-    });
-  });
-
-  closeProxy.addEventListener('click', () => { proxyModal.classList.add('hidden'); proxyCart = {}; });
-
-  function updateProxyTotal() {
-    const total = Object.values(proxyCart).reduce((s, i) => s + i.price * i.qty, 0);
-    proxyTotalEl.innerText = total.toLocaleString() + 'đ';
-  }
-
-  proxySubmitBtn.addEventListener('click', async () => {
-    const items = Object.entries(proxyCart);
-    if (items.length === 0) return;
-    const total = Object.values(proxyCart).reduce((s, i) => s + i.price * i.qty, 0);
-
-    // Create walk-in customer
-    const { data: cust } = await supabase.from('customers').insert({ name: 'Walk-in', phone_number: '0000000000' }).select().single();
-    if (!cust) return;
-
-    const { data: order } = await supabase.from('orders').insert({ customer_id: cust.id, total_amount: total, status: 'pending', payment_method: 'cash' }).select().single();
-    if (!order) return;
-
-    const orderItems = items.map(([pid, item]) => ({ order_id: order.id, product_id: pid, quantity: item.qty, unit_price: item.price }));
-    await supabase.from('order_items').insert(orderItems);
-
-    proxyModal.classList.add('hidden');
-    proxyCart = {};
-    loadOrders();
-  });
-
-  // Initial load
-  loadOrders();
-})();
-</script>
+<script type="module" src="js/barista.js"></script>
 </body>
 </html>

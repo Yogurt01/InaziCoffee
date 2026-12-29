@@ -16,8 +16,8 @@ This document serves as the final technical state and "handover" guide for the I
     * *Diagnosis:* Supabase Auth succeeds, but the JavaScript fetch to the `public.profiles` table returns empty or fails. 
     * *Potential Cause:* Missing **RLS (Row Level Security)** policies on the `profiles` table or a mismatch in UUID mapping.
 * **Test Credentials:**
-    * **Admin:** `admin@inazi.com` | Password: `InaziAdmin2026`
-    * **Barista:** `barista@inazi.com` | Password: `InaziBarista2026`
+    * **Admin:** `admin@inazi.com` (password kept outside the repo)
+    * **Barista:** `barista@inazi.com` (password kept outside the repo)
 
 ---
 

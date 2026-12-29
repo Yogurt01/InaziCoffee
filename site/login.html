@@ -1,68 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Inazi Coffee — Staff Login</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: { "primary": "#E07A5F", "background-light": "#F5F7DC" },
-        fontFamily: { "display": ["Space Grotesk"], "body": ["Inter"] },
-        borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px" },
-      },
-    },
-  }
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff sign in · Inazi Coffee</title>
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
-<body class="bg-background-light font-display text-slate-900 min-h-screen flex items-center justify-center p-4">
-
-<div class="w-full max-w-md">
-  <!-- Logo -->
-  <div class="text-center mb-8">
-    <div class="inline-block bg-primary neo-border neo-shadow-lg p-4 mb-4">
-      <span class="material-symbols-outlined text-5xl text-black font-bold">coffee</span>
-    </div>
-    <h1 class="text-4xl font-black uppercase tracking-tighter">Staff Login</h1>
-    <p class="font-body text-sm text-slate-500 mt-2">Authorized personnel only.</p>
+<body>
+<header class="top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a><a class="btn" style="margin-left:auto" href="index.html#menu">Back to menu</a></header>
+<main class="gate">
+  <div class="gate-art alive"></div>
+  <div class="gate-form">
+    <h1>Staff sign in</h1>
+    <form id="login-form">
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <div><label class="label" for="login-email">Email</label><input class="field" id="login-email" type="email" autocomplete="username" required></div>
+      <div><label class="label" for="login-password">Password</label><input class="field" id="login-password" type="password" autocomplete="current-password" required></div>
+      <button class="btn go large" id="login-btn">Sign in</button>
+    </form>
   </div>
-
-  <!-- Login Form -->
-  <form id="login-form" class="bg-white neo-border neo-shadow-lg p-6 space-y-5">
-    <div id="login-error" class="hidden bg-red-100 neo-border p-3 text-sm font-bold text-red-700"></div>
-
-    <div class="space-y-1">
-      <label class="font-display font-bold text-sm uppercase tracking-widest">Email</label>
-      <input id="login-email" type="email" required
-             class="w-full neo-border p-3 font-body bg-transparent focus:ring-0 focus:border-black"
-             placeholder="barista@inazi.vn"/>
-    </div>
-
-    <div class="space-y-1">
-      <label class="font-display font-bold text-sm uppercase tracking-widest">Password</label>
-      <input id="login-password" type="password" required
-             class="w-full neo-border p-3 font-body bg-transparent focus:ring-0 focus:border-black"
-             placeholder="••••••••"/>
-    </div>
-
-    <button id="login-btn" type="submit"
-            class="w-full bg-primary text-black font-display text-xl font-black uppercase py-4 neo-border neo-shadow neo-shadow-active transition-all">
-      Sign In
-    </button>
-  </form>
-
-  <div class="text-center mt-6">
-    <a href="index.html" class="font-display font-bold uppercase underline decoration-2 underline-offset-4 hover:text-primary transition-colors text-sm">← Back to Menu</a>
-  </div>
-</div>
-
+</main>
+<script type="module">
+import { draw } from './js/art.js';
+import { PRODUCTS } from './js/menu-data.js';
+document.querySelector('.gate-art').innerHTML = draw(PRODUCTS[0].art);
+</script>
 <script type="module">
 import { supabase } from './lib/supabase.js';
 
@@ -74,7 +41,7 @@ const errBox = document.getElementById('login-error');
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  errBox.classList.add('hidden');
+  errBox.hidden = true;
   btn.innerText = 'Signing in...';
   btn.disabled = true;
 
@@ -85,8 +52,8 @@ form.addEventListener('submit', async (e) => {
 
   if (error) {
     errBox.innerText = error.message;
-    errBox.classList.remove('hidden');
-    btn.innerText = 'Sign In';
+    errBox.hidden = false;
+    btn.innerText = 'Sign in';
     btn.disabled = false;
     return;
   }
@@ -101,9 +68,9 @@ form.addEventListener('submit', async (e) => {
   if (profileError || !profile) {
     console.error('Profile fetch error:', profileError);
     errBox.innerText = 'No staff profile found for this account.';
-    errBox.classList.remove('hidden');
+    errBox.hidden = false;
     await supabase.auth.signOut();
-    btn.innerText = 'Sign In';
+    btn.innerText = 'Sign in';
     btn.disabled = false;
     return;
   }
@@ -113,10 +80,10 @@ form.addEventListener('submit', async (e) => {
   } else if (profile.role === 'barista') {
     window.location.href = 'barista.html';
   } else {
-    errBox.innerText = 'Access Denied: You do not have Barista permissions.';
-    errBox.classList.remove('hidden');
+    errBox.innerText = 'This account doesn’t have staff access.';
+    errBox.hidden = false;
     await supabase.auth.signOut();
-    btn.innerText = 'Sign In';
+    btn.innerText = 'Sign in';
     btn.disabled = false;
   }
 });
