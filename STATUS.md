@@ -22,7 +22,7 @@ This document provides a comprehensive overview of the current technical state o
 - **Loyalty Trigger**: A PL/pgSQL trigger `add_loyalty_point` automatically increments customer loyalty points (1 point per 10,000 VND equivalent) when an order's status transitions to `preparing`.
 
 ### Real-time Logic
-- **WebSocket Sync**: Checkout Flow subscribes to the `orders` table (filtered by its `order.id`) using `supabase.channel()`. After ordering, the customer goes straight to `success.html`, which checks the status every 4 seconds: `pending`, `preparing`, `done`.
+- **Order tracker**: after ordering, the customer goes straight to `success.html`, which asks `order_status` every 4 seconds: `pending`, `preparing`, `done`.
 - **Barista Notification**: Barista dashboard subscribes to `INSERT` events on the `orders` table. New orders play a short "Ding" audio to notify the staff instantly.
 
 ### Staff sign-in
@@ -46,7 +46,7 @@ Hello future AI! If you are picking up this project, here is exactly what you ne
 
 1. **Where to Start**:
    - Skim `.stitch/DATABASE.md` and `.stitch/DESIGN.md` for foundational concepts.
-   - Read `site/js/checkout.js` and `site/js/barista.js` to understand the core WebSocket handshake.
+   - Read `site/js/checkout.js` and `site/js/barista.js` to understand the order flow.
    
 2. **Delicate Logic**:
    - **Realtime Checkout Flow**: `success.js` maps the exact strings `pending`, `preparing`, `done` and `cancelled` to the tracker. Change them together with `barista.js`.
