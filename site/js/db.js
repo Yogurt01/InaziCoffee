@@ -17,7 +17,8 @@ let chosen;
 /** Resolves to the live back end only if it answers and has been set up with supabase/*.sql. */
 export function connect() {
   return chosen ??= (async () => {
-    if (new URLSearchParams(location.search).get('menu') === 'demo') useDemo(true);
+    const menu = new URLSearchParams(location.search).get('menu');
+    if (menu === 'demo' || menu === 'live') useDemo(menu === 'demo');
     if (get(FLAG)) return demoDb;
     try {
       const { supabase } = await within(import('../lib/supabase.js'), 6000);

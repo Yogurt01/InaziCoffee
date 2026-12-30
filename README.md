@@ -16,9 +16,9 @@ You don't need an account.
 2. On the order page, press **Step behind the counter**. You are now the barista: take the payment and make the drink.
 3. Go back to the role picker and choose **Owner** to see the sale in the day's revenue.
 
-Picking a role opens a demo shop that lives in your browser. Orders, stock, shifts and pay work together there, and nothing you change reaches anyone else. To start over, open the demo as **Developer** and press **Reset demo data**.
+Picking a role opens a demo shop that lives in your browser. Orders, stock, shifts and pay work together there, and nothing you change reaches the live shop. Anyone using the same browser profile sees the same demo, so use made-up details. To start over, open the demo as **Developer** and press **Reset demo data**.
 
-If you order from the home page without picking a role, the order goes to the shared live database. Please don't use your real phone number there.
+Your browser stays in the demo until you open [the live menu](https://inazicoffee.vercel.app/?menu=live). A visitor who has never picked a role also sees the live menu. Orders placed there go to the shared database, so please don't use your real phone number.
 
 ## Roles
 
@@ -60,19 +60,19 @@ cd InaziCoffee
 npx serve site
 ```
 
-Open the address it prints and add `?menu=demo` to use the browser demo. Without it, your copy talks to the same live database as the public site.
+Open the address it prints and add `?menu=demo` to use the browser demo. Your browser remembers that choice, and `?menu=live` switches back. In live mode your copy talks to the same live database as the public site.
 
 ## Use your own Supabase project
 
-1. Create the base tables described in [.stitch/DATABASE.md](.stitch/DATABASE.md). The two files below build on them and don't create them.
-2. Run [supabase/seed-menu.sql](supabase/seed-menu.sql) in the SQL editor. It adds the menu, option prices and starting stock, and hides products that aren't on the new menu.
+1. In a new project, run [supabase/schema.sql](supabase/schema.sql) in the SQL editor. It creates the tables, the points trigger and live order updates.
+2. Run [supabase/seed-menu.sql](supabase/seed-menu.sql). It adds the menu and option prices, adds starting stock if the storeroom is empty, and hides products that aren't on the new menu.
 3. Run [supabase/roles.sql](supabase/roles.sql). It adds the roles, access rules and checkout functions. **It replaces every existing policy on the shop's tables**, so back them up first.
 4. Put your project URL and anon key in `site/lib/supabase.js`.
 5. Create staff accounts under Authentication and give each one a row in `profiles` with a role.
 
 The anon key is meant to be public. The access rules in `roles.sql` protect the data: visitors can read the menu, place an order and follow that order, but can't read customers, sales or pay. The database works out prices again at checkout, so editing the cart doesn't change what an order costs.
 
-If Supabase can't be reached, the site falls back to the browser demo.
+If Supabase can't be reached when a page opens, the site falls back to the browser demo.
 
 ## Deploy
 
@@ -96,7 +96,7 @@ site/                  The website
     roles.js           What each role can open
     menu-data.js       The menu
     art.js             The drawings
-supabase/              Menu data and access rules
+supabase/              Tables, menu data and access rules
 scripts/build-seed.mjs Rebuilds seed-menu.sql after you edit menu-data.js
 .stitch/DESIGN.md      Design rules
 ```
