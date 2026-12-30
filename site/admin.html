@@ -1,198 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Inazi Coffee — Admin Dashboard</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: { "primary": "#E07A5F", "background-light": "#F5F7DC", "background-alt": "#EAF4D3" },
-        fontFamily: { "display": ["Space Grotesk"], "body": ["Inter"] },
-        borderRadius: { DEFAULT: "0px", lg: "0px", xl: "0px" },
-      },
-    },
-  }
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back office · Inazi Coffee</title>
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
-<body class="bg-background-light font-display text-slate-900 min-h-screen">
-
-<!-- Loading State -->
-<div id="loading-screen" class="fixed inset-0 z-50 bg-background-light flex items-center justify-center">
-  <p class="text-3xl font-black uppercase animate-pulse">Verifying Access...</p>
-</div>
-
-<!-- Dashboard Content (hidden until authenticated) -->
-<div id="dashboard" class="hidden p-4 md:p-8">
-
-  <!-- Header -->
-  <header class="flex items-center justify-between mb-8 bg-white neo-border neo-shadow p-4">
-    <div class="flex items-center gap-3">
-      <div class="bg-black p-2 neo-border">
-        <span class="material-symbols-outlined text-2xl text-white font-bold">monitoring</span>
-      </div>
-      <h1 class="text-2xl font-black tracking-tighter uppercase">Inazi Admin</h1>
-    </div>
-    <div class="flex items-center gap-3">
-      <span id="admin-name" class="font-bold text-sm uppercase"></span>
-      <button id="logout-btn" class="bg-white neo-border px-4 py-2 font-bold uppercase text-xs hover:bg-red-100 transition-colors">Logout</button>
-    </div>
+<body class="staff">
+<div class="loading" id="loading-screen">Checking your sign-in…</div>
+<div id="dashboard" hidden>
+  <header class="top staff-top wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>
+    <b id="who" style="margin-left:auto"></b>
+    <button type="button" class="btn" id="logout-btn">Sign out</button>
   </header>
-
-  <!-- Big Numbers -->
-  <section class="mb-10">
-    <h2 class="text-3xl font-black uppercase mb-6">The Big Numbers</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white neo-border neo-shadow p-6">
-        <p class="font-body text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Today's Revenue</p>
-        <span id="metric-revenue" class="font-display text-4xl font-black">—</span>
-        <span class="font-display text-lg font-bold text-slate-400 ml-1">VND</span>
-      </div>
-      <div class="bg-white neo-border neo-shadow p-6">
-        <p class="font-body text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Orders Today</p>
-        <span id="metric-orders" class="font-display text-4xl font-black">—</span>
-      </div>
-      <div class="bg-white neo-border neo-shadow p-6">
-        <p class="font-body text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Peak Hour</p>
-        <span id="metric-peak" class="font-display text-4xl font-black">—</span>
-      </div>
-      <div class="bg-white neo-border neo-shadow p-6">
-        <p class="font-body text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Top Product</p>
-        <span id="metric-top" class="font-display text-4xl font-black">—</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Charts (Bar chart built with pure HTML) -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-    <div class="bg-white neo-border neo-shadow p-6">
-      <h3 class="font-display text-xl font-bold uppercase mb-6">Hourly Revenue</h3>
-      <div id="chart-hourly" class="flex items-end gap-2" style="height: 200px;"></div>
-    </div>
-    <div class="bg-white neo-border neo-shadow p-6">
-      <h3 class="font-display text-xl font-bold uppercase mb-6">Top Products</h3>
-      <div id="chart-products" class="flex items-end gap-2" style="height: 200px;"></div>
-    </div>
-  </section>
-
-  <!-- Staff -->
-  <section>
-    <h2 class="text-3xl font-black uppercase mb-6">Staff Overview</h2>
-    <div id="staff-table" class="bg-white neo-border neo-shadow overflow-hidden">
-      <table class="w-full text-left">
-        <thead>
-          <tr class="bg-black text-white">
-            <th class="p-3 font-display text-sm uppercase">Name</th>
-            <th class="p-3 font-display text-sm uppercase">Role</th>
-            <th class="p-3 font-display text-sm uppercase">Joined</th>
-          </tr>
-        </thead>
-        <tbody id="staff-body"></tbody>
-      </table>
-    </div>
-  </section>
+  <nav class="rail office-tabs" id="tabs" aria-label="Back office"></nav>
+  <main class="wrap office">
+    <div class="office-head"><h1 id="title"></h1><p id="saved" role="status"></p></div>
+    <div id="view"></div>
+  </main>
 </div>
-
-<script type="module">
-import { supabase } from './lib/supabase.js';
-import { guardRoute } from './js/auth-guard.js';
-
-(async () => {
-  const auth = await guardRoute(['admin']);
-  if (!auth) return;
-
-  document.getElementById('loading-screen').classList.add('hidden');
-  document.getElementById('dashboard').classList.remove('hidden');
-  document.getElementById('admin-name').innerText = auth.profile.full_name || 'Admin';
-
-  document.getElementById('logout-btn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = 'index.html';
-  });
-
-  // --- Fetch Metrics ---
-  const today = new Date().toISOString().split('T')[0];
-
-  const { data: orders } = await supabase
-    .from('orders')
-    .select('total_amount, created_at, order_items(product_id, quantity, products(name))')
-    .gte('created_at', today + 'T00:00:00')
-    .lte('created_at', today + 'T23:59:59');
-
-  if (orders) {
-    const revenue = orders.reduce((s, o) => s + (o.total_amount || 0), 0);
-    document.getElementById('metric-revenue').innerText = revenue.toLocaleString();
-    document.getElementById('metric-orders').innerText = orders.length;
-
-    // Peak Hour
-    const hourCounts = {};
-    orders.forEach(o => {
-      const h = new Date(o.created_at).getHours();
-      hourCounts[h] = (hourCounts[h] || 0) + 1;
-    });
-    const peakHour = Object.entries(hourCounts).sort((a, b) => b[1] - a[1])[0];
-    document.getElementById('metric-peak').innerText = peakHour ? peakHour[0] + ':00' : 'N/A';
-
-    // Top Product
-    const productCounts = {};
-    orders.forEach(o => {
-      (o.order_items || []).forEach(item => {
-        const name = item.products?.name || 'Unknown';
-        productCounts[name] = (productCounts[name] || 0) + item.quantity;
-      });
-    });
-    const topProduct = Object.entries(productCounts).sort((a, b) => b[1] - a[1])[0];
-    document.getElementById('metric-top').innerText = topProduct ? topProduct[0] : 'N/A';
-
-    // Hourly Revenue Chart
-    const hourlyRev = {};
-    orders.forEach(o => {
-      const h = new Date(o.created_at).getHours();
-      hourlyRev[h] = (hourlyRev[h] || 0) + (o.total_amount || 0);
-    });
-    buildBarChart('chart-hourly', hourlyRev, '#E07A5F', h => h + ':00');
-
-    // Product Chart
-    buildBarChart('chart-products', productCounts, '#000000');
-  }
-
-  // --- Fetch Staff ---
-  const { data: staff } = await supabase.from('profiles').select('full_name, role, created_at');
-  const staffBody = document.getElementById('staff-body');
-  if (staff) {
-    staffBody.innerHTML = staff.map(s => `
-      <tr class="border-t-[3px] border-black">
-        <td class="p-3 font-bold">${s.full_name || '—'}</td>
-        <td class="p-3"><span class="${s.role === 'admin' ? 'bg-primary' : 'bg-green-400'} border-[2px] border-black px-2 py-1 font-bold text-xs uppercase">${s.role}</span></td>
-        <td class="p-3 font-body text-sm text-slate-500">${new Date(s.created_at).toLocaleDateString()}</td>
-      </tr>
-    `).join('');
-  }
-})();
-
-function buildBarChart(containerId, dataObj, color, labelFn) {
-  const container = document.getElementById(containerId);
-  const entries = Object.entries(dataObj).sort((a, b) => a[0] - b[0]);
-  if (entries.length === 0) { container.innerHTML = '<p class="text-slate-400 font-bold">No data yet</p>'; return; }
-  const maxVal = Math.max(...entries.map(e => e[1]));
-  container.innerHTML = entries.map(([key, val]) => {
-    const pct = maxVal > 0 ? (val / maxVal) * 100 : 0;
-    const label = labelFn ? labelFn(key) : key;
-    return `
-      <div class="flex-1 flex flex-col items-center justify-end h-full">
-        <span class="font-body text-[10px] font-bold mb-1">${val.toLocaleString()}</span>
-        <div class="w-full neo-border" style="height:${pct}%; min-height:6px; background:${color};"></div>
-        <span class="font-body text-[10px] font-bold mt-1 text-center leading-tight">${label}</span>
-      </div>`;
-  }).join('');
-}
-</script>
+<script type="module" src="js/office.js"></script>
 </body>
 </html>

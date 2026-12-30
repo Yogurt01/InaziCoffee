@@ -1,353 +1,107 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#E07A5F",
-                        "background-light": "#F2F2E9",
-                        "background-dark": "#201512",
-                        "neo-beige": "#F4F1DE",
-                        "neo-green": "#81B29A"
-                    },
-                    fontFamily: {
-                        "display": ["Space Grotesk", "sans-serif"]
-                    },
-                    borderWidth: {
-                        '3': '3px',
-                    },
-                    boxShadow: {
-                        'hard': '4px 4px 0px 0px #000000',
-                        'hard-lg': '8px 8px 0px 0px #000000',
-                    },
-                    borderRadius: {
-                        "none": "0",
-                        "DEFAULT": "0",
-                        "lg": "0",
-                        "xl": "0",
-                        "full": "0",
-                    },
-                },
-            },
-        }
-    </script>
-<style>
-        * { border-radius: 0 !important; }
-        .neo-border { border: 3px solid #000000; }
-        .neo-shadow { box-shadow: 4px 4px 0px 0px #000000; }
-        .neo-shadow-lg { box-shadow: 8px 8px 0px 0px #000000; }
-        .neo-shadow-active:active { box-shadow: 0px 0px 0px 0px #000000; transform: translate(4px, 4px); }
-    </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/main.css">
-  <script type="module" src="js/cart.js"></script>
-  <script type="module" src="js/menu.js"></script>
-  </head>
-<body class="bg-background-light font-display text-slate-900 overflow-hidden" id="main-body">
-
-<!-- Splash Overlay -->
-<div id="splash-overlay" class="fixed inset-0 z-[100] bg-background-light flex flex-col items-center justify-center overflow-hidden">
-  <!-- Coffee Cup SVG -->
-  <div class="relative w-64 h-64 flex items-center justify-center">
-    <!-- Liquid Splash Elements -->
-    <svg id="splash-liquid" viewBox="0 0 200 200" class="absolute inset-0 w-full h-full scale-0 opacity-0 z-0">
-      <path d="M 100,80 Q 150,40 180,80 Q 150,100 100,160 Q 50,100 20,80 Q 50,40 100,80 Z" fill="#E07A5F" stroke="#000000" stroke-width="4"/>
-      <circle cx="50" cy="50" r="16" fill="#E07A5F" stroke="#000000" stroke-width="3" />
-      <circle cx="150" cy="50" r="22" fill="#E07A5F" stroke="#000000" stroke-width="3" />
-      <circle cx="40" cy="140" r="12" fill="#E07A5F" stroke="#000000" stroke-width="3" />
-      <circle cx="160" cy="140" r="10" fill="#E07A5F" stroke="#000000" stroke-width="3" />
-    </svg>
-    <!-- Cup SVG -->
-    <svg id="coffee-cup" viewBox="0 0 100 100" class="w-40 h-40 z-10 block">
-      <path d="M20,30 L80,30 C80,75 70,95 50,95 C30,95 20,75 20,30 Z" fill="#E07A5F" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M80,45 h10 c6,0 6,20 0,20 h-5" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="50" cy="30" rx="30" ry="8" fill="#201512" stroke="#000000" stroke-width="2"/>
-    </svg>
-  </div>
-  <!-- Falling Coffee Bean SVG -->
-  <svg id="coffee-bean" viewBox="0 0 50 50" class="absolute top-[-100px] left-1/2 -ml-6 w-12 h-12 z-20">
-    <ellipse cx="25" cy="25" rx="14" ry="20" fill="#201512" stroke="#000000" stroke-width="3" transform="rotate(15 25 25)" />
-    <path d="M 22,10 Q 30,25 22,40" fill="none" stroke="#F5F7DC" stroke-width="2" transform="rotate(15 25 25)" />
-  </svg>
-</div>
-
-<!-- Navigation -->
-<nav class="sticky top-0 z-50 bg-background-light border-b-3 border-black px-4 py-4 md:px-8">
-<div class="max-w-7xl mx-auto flex items-center justify-between">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-3xl font-bold">coffee</span>
-<span class="text-2xl font-black tracking-tighter uppercase">Inazi Coffee</span>
-</div>
-<div class="hidden md:flex gap-8 font-bold uppercase text-sm tracking-widest">
-<a class="hover:text-primary transition-colors" href="#menu">Menu</a>
-<a class="hover:text-primary transition-colors" href="#space">Space</a>
-<a class="hover:text-primary transition-colors" href="#events">Events</a>
-<a class="hover:text-primary transition-colors" href="#contact">Contact</a>
-</div>
-<div class="flex items-center gap-4">
-<a href="login.html" class="bg-white neo-border neo-shadow neo-shadow-active px-4 py-2 font-black uppercase text-xs hover:bg-slate-100 transition-colors flex items-center gap-1">
-<span class="material-symbols-outlined text-base">lock</span> Staff
-</a>
-<button class="bg-primary neo-border neo-shadow neo-shadow-active px-6 py-2 font-black uppercase text-sm">
-                    Order Now
-                </button>
-<a href="checkout.html" class="relative bg-white neo-border p-2 cursor-pointer block">
-<span class="material-symbols-outlined">shopping_cart</span>
-<span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-1.5 py-0.5 font-bold">0</span>
-</a>
-</div>
-</div>
-</nav>
-<!-- Hero Section -->
-<header class="relative overflow-hidden border-b-3 border-black bg-neo-green/20 py-16 md:py-32 px-4 md:px-8">
-<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-<div class="space-y-8">
-<h1 class="text-6xl md:text-8xl font-black leading-none uppercase tracking-tighter">
-                    Brew.<br/>Chill.<br/>Repeat.
-                </h1>
-<p class="text-xl md:text-2xl font-medium max-w-md border-l-3 border-black pl-6">
-                    Minimal space. Clean drinks. Order in seconds.
-                </p>
-<div class="flex flex-wrap gap-4 pt-4">
-<button class="bg-primary neo-border neo-shadow-lg neo-shadow-active px-8 py-4 text-xl font-black uppercase">
-                        Order Now
-                    </button>
-<button class="bg-white neo-border neo-shadow-lg neo-shadow-active px-8 py-4 text-xl font-black uppercase">
-                        View Menu
-                    </button>
-</div>
-</div>
-<div class="relative">
-<div class="neo-border bg-neo-beige neo-shadow-lg aspect-square flex items-center justify-center p-8 overflow-hidden">
-<img class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" data-alt="Minimalist coffee cup with steam on beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-0xtcJGzukBGL0P7rDgy_dz-wiGEHcXj5c8cS1cP9lRSlo4bxUxfKstx9wktWEPOD8-pHpJez2Xdvk-tCJfFydMGkreXoLUbG2JtqBRI6dj9KdnN-hf2ViVKJ61uN8w0HaDLxXBa8SKwGSrgM3_ASv_6Nauj4JOX7MXs41k3_GzXSpmGFsp0r_XbVeA1fuurM0TAI1kzCK4ZF3ndSZaDntuarBFgM4EZyJvbWp66NzXv9igXABxs1q_QbLqwywcpBpvqGHTUoSlTd"/>
-</div>
-<div class="absolute -bottom-6 -left-6 bg-black text-white p-4 font-black uppercase text-xl">
-                    Freshly Roasted
-                </div>
-</div>
-</div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inazi Coffee</title>
+<meta name="description" content="Phin coffee, matcha, tea and bánh mì. Pick a drink, make it yours and order in seconds.">
+<meta name="theme-color" content="#F5F7DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23E07A5F' d='M0 0h40v40H0z'/%3E%3Cpath d='M23 5L9 23h8l-3 12 16-18h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/menu.js"></script>
+</head>
+<body>
+<script>
+  // The intro plays once per visit.
+  try { if (!sessionStorage.inazi_intro && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+    sessionStorage.inazi_intro = 1;
+    document.body.insertAdjacentHTML('afterbegin', '<div class="intro" aria-hidden="true"><i></i><i></i><i></i><i></i><b>INAZI</b></div>');
+  } } catch { /* storage is blocked: skip the intro */ }
+</script>
+<header class="top wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5L9 23h8l-3 12 16-18h-9z"/></svg>Inazi Coffee</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#voltage">Voltage</a><a href="#space">Space</a><a href="#events">Events</a><a href="#visit">Visit</a><a href="card.html">My card</a></nav>
+  <a class="btn staff-link" href="login.html">Staff</a>
+  <button type="button" class="btn go cart-btn">Cart <span class="cart-count">0</span></button>
 </header>
-<!-- Best Sellers -->
-<section class="py-20 px-4 md:px-8 bg-white border-b-3 border-black">
-<div class="max-w-7xl mx-auto">
-<div class="flex items-end justify-between mb-12">
-<h2 class="text-4xl font-black uppercase tracking-tighter">Best Sellers</h2>
-<span class="text-primary font-bold">Curated for you →</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Item 1 -->
-<div class="neo-border bg-neo-beige p-6 relative group">
-<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
-<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Classic iced latte with espresso layers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAGvEtgDaHSkMGkJ_toeVEQ_nDI4j-ZyfSSn5NAZXiCkrhVFKDOKi_YN2g38QFq2MSUvSGA-eXqrEPiHBWbqu_Bp1k4JvskoTHYZklz21xmWglkrrSsTagqdIPaxoCOAJsu8Ur-n13dNgdmzkLEUEuVRlMhy962GuG_MS-VWeHBiCN2tihONXuD675OpIQ59qmfWXlX9c7aMFDgq2dmg-ilqKSwnul2AFY4rS0KD8tvYE4cLXI9_-KLtRPIhlo9H5384HhNKHmgGGU"/>
-</div>
-<h3 class="text-2xl font-black mb-2 uppercase">Iced Oat Latte</h3>
-<p class="text-lg font-bold mb-4">$5.50</p>
-<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
-</div>
-<!-- Item 2 -->
-<div class="neo-border bg-neo-green/30 p-6 relative group">
-<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
-<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Matcha latte with artistic foam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhzgpbuKGFML4PPffSkEbvkza2yVbhkOGsWYa74BtGjOJ-H2xd0MN-htLmj3covbQj96ZjSiFsMwg1lW6FP65bfV8ctPEQiqEgpO2g16Ggtb-OXB6BjlQozi_WDZpPxcKjFhusezYEXVe22srsGYynMu4VweHTpSdTxHOLo05QZahT_Bi-JPALYu_f-lPZfzq7rR24bLzzr2eNPXBhUAuoCLNtoPAkzPplKGoyCqIx-b0FCBTRUgQaXYCV80dN6sPHbAvKj7ZPoo0r"/>
-</div>
-<h3 class="text-2xl font-black mb-2 uppercase">Ceremonial Matcha</h3>
-<p class="text-lg font-bold mb-4">$6.00</p>
-<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
-</div>
-<!-- Item 3 -->
-<div class="neo-border bg-neo-beige p-6 relative group">
-<div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 font-black text-xs uppercase z-10 neo-border">Best</div>
-<div class="aspect-square bg-white neo-border mb-6 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Cold brew coffee in a glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ft9b7A8SD8cVU4lDt0yhIEPOumqvw41__zFleyibisirktImYk2v8bCghorNFpChx25rSKYxX_gR0KduDAf6orPDjUiEg-hLwcSwRwcC_MEHWp8zByiikFy8vAuWu-NtubWosPzXj7KCYoKbPEExDYvRZG_ShpqbLx65CCVCDIzU1zcd9Y0nYtYStQ9WlAGNaYGtCSpjtWlD3IJY4ig72yySC09_4yzVYrBMMF-LL2wCFHpYQPcOozGVIrTvN-X5C5i8dCmINdCG"/>
-</div>
-<h3 class="text-2xl font-black mb-2 uppercase">Signature Cold Brew</h3>
-<p class="text-lg font-bold mb-4">$4.75</p>
-<button class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-primary hover:text-black transition-colors">Quick Add +</button>
-</div>
-</div>
-</div>
-</section>
-<!-- Menu Grid Section -->
-<section class="py-20 px-4 md:px-8 bg-background-light border-b-3 border-black" id="menu">
-<div class="max-w-7xl mx-auto">
-<h2 class="text-5xl font-black uppercase tracking-tighter mb-8">The Full Menu</h2>
-<!-- Filters -->
-<div id="menu-filters" class="flex flex-wrap gap-4 mb-12">
-    <!-- Populated by JS -->
-</div>
-<!-- Grid -->
-<div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-    <!-- Populated by JS -->
-</div>
-</div>
-</section>
-<!-- Space Grid Section -->
-<section class="py-20 bg-neo-beige border-b-3 border-black" id="space">
-<div class="max-w-7xl mx-auto px-4 md:px-8">
-<h2 class="text-5xl font-black uppercase tracking-tighter mb-12">The Space</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-<div class="relative group aspect-square neo-border neo-shadow">
-<img class="w-full h-full object-cover" data-alt="Minimalist cafe interior with wood furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy42RriVlCssU5uW3CUzqG-SMvOy7RM4BhB2sepuKNyhHlOkfrgmZCAoEGL0c_Jkjwj1gTYY8hJaYPo6ZiCNquDGIOv5UGKFMyjEwKTc8iEihCjhPC0fUi-fUXRDz7cxR0Zt9Vdw7yEzKoBvNvO0k4oTfdtFQsYgyl1gP9MnAInXg3aONQ3PXjCdcgPC6NIwD7q2LEjiwzh7MS1yOVl8QPyKm3vKHp01-UwinN8FLFjW1-l4SFtMS2ktJv2ZgiwpNrs-N4A_Keu3d7"/>
-<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Main Hall</div>
-</div>
-<div class="relative group aspect-[3/4] md:aspect-square neo-border neo-shadow md:translate-y-8">
-<img class="w-full h-full object-cover" data-alt="Quiet corner for working with desk and lamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-vSQHkBYWSZpm3rQ6iKmG7uGR6hfEuJcr5to5A3_4HI2X7jBoAF73Acbohz4eEgMNioDJR3nMr3qVyzwZxmeIBzVV-ebqAwHdmOlhejz8IUYT53DBojPMjoykw4Oo2AMPvU2YLHxwH_XjQ_TjXXKATYLSsXcoqjpF5plTPGJCh6VCOnKiUAbpmMNEzbFu4yBW_3IXFnp2O2BDAohqLzNxaK7XlJ8ecH6EJj48PvFcDJSkJQz04biJTLzLSxjLzG5Bkbfp7vhiy0HD"/>
-<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Study Corner</div>
-</div>
-<div class="relative group aspect-square neo-border neo-shadow">
-<img class="w-full h-full object-cover" data-alt="Brewing station with professional coffee equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARM1rmKE-FW2RNVtqc1MOk1ery3miz5ZyH87S1EHKbK_h7DoQSXR929SMN80vlWEO_6Wc9RtNTTDtBXJQ36_BCjI6lBF5RUjjIOmHwqNP_VnRib0HYleMJFtdwfHFphS0msww8bFsH2gV1GUPYusXdOiyADEARp4TK4ncFiFtbUuPyAFbY_ujrPo3YRe2xcdBMeGPwtwJ4-MnXQ_M8kdjYz3JqzPhI4-HMpAphmZ6zMvh3WfVFHCnaMwdykvJLwydPAujKaBfuqkY1"/>
-<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Brew Station</div>
-</div>
-<div class="relative group aspect-[3/4] md:aspect-square neo-border neo-shadow md:translate-y-8">
-<img class="w-full h-full object-cover" data-alt="Outdoor seating with plants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUSO-_9ZHPTp0YdRbhSnwCoPKKX1BQtoJNLX40AjN9QrRfXd4zdVJkfftrtHUVVx8q_y8bXqSyoaf7dYXt0nZWkeWAvL8xkVMVRKONzJ5Ed6jX5j0DTw16vZLXZgbSlcvZ7PHnp09wO4Dfl-h8FaWnxz2hg9GMF_C-H_ORhk54lDL9R6alzPlum5NQow-OiIaZPBtDL767Hj_OSKxJECFK1n6rsw5ImIoiE0AcSHA-G5X58mrbzb9uQIKGKjDtPbnyfoWROI0FmIuN"/>
-<div class="absolute bottom-0 left-0 bg-black text-white p-2 text-xs font-bold uppercase">Outdoor Patio</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Events Section -->
-<section class="py-20 bg-primary/10 border-b-3 border-black px-4 md:px-8" id="events">
-<div class="max-w-7xl mx-auto">
-<h2 class="text-5xl font-black uppercase tracking-tighter mb-12">Upcoming Events</h2>
-<div class="flex flex-col gap-8">
-<!-- Event Card 1 -->
-<div class="bg-neo-green neo-border neo-shadow-lg flex flex-col md:flex-row overflow-hidden">
-<div class="md:w-1/4 p-8 border-b-3 md:border-b-0 md:border-r-3 border-black flex flex-col justify-center items-center bg-white">
-<span class="text-6xl font-black">24</span>
-<span class="text-xl font-bold uppercase tracking-widest">OCT</span>
-</div>
-<div class="flex-1 p-8 space-y-4">
-<h3 class="text-3xl font-black uppercase">Manual Brew Workshop</h3>
-<p class="font-bold">Learn the art of the perfect V60 pour-over from our head barista. Limited seats available.</p>
-<div class="flex items-center gap-4 pt-4">
-<span class="bg-black text-white px-4 py-1 text-sm font-bold">6:00 PM - 8:00 PM</span>
-<span class="font-black text-primary">$25.00</span>
-</div>
-</div>
-<div class="md:w-1/4 p-8 flex items-center justify-center">
-<button class="bg-black text-white px-8 py-4 font-black uppercase hover:bg-white hover:text-black transition-colors neo-border">Book Spot</button>
-</div>
-</div>
-<!-- Event Card 2 -->
-<div class="bg-neo-beige neo-border neo-shadow-lg flex flex-col md:flex-row overflow-hidden">
-<div class="md:w-1/4 p-8 border-b-3 md:border-b-0 md:border-r-3 border-black flex flex-col justify-center items-center bg-white">
-<span class="text-6xl font-black">02</span>
-<span class="text-xl font-bold uppercase tracking-widest">NOV</span>
-</div>
-<div class="flex-1 p-8 space-y-4">
-<h3 class="text-3xl font-black uppercase">Vinyl Night: Jazz &amp; Beans</h3>
-<p class="font-bold">A curated evening of vintage jazz records and our signature cocktail-inspired coffee drinks.</p>
-<div class="flex items-center gap-4 pt-4">
-<span class="bg-black text-white px-4 py-1 text-sm font-bold">7:00 PM - 11:00 PM</span>
-<span class="font-black text-primary">FREE ENTRY</span>
-</div>
-</div>
-<div class="md:w-1/4 p-8 flex items-center justify-center">
-<button class="bg-black text-white px-8 py-4 font-black uppercase hover:bg-white hover:text-black transition-colors neo-border">RSVP Now</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="bg-black text-white py-20 px-4 md:px-8" id="contact">
-<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-<div class="col-span-1 md:col-span-2 space-y-8">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-4xl">coffee</span>
-<span class="text-4xl font-black tracking-tighter uppercase">Inazi Coffee</span>
-</div>
-<p class="text-xl max-w-sm text-slate-400">Defining the modern coffee experience with precision and character.</p>
-<div class="flex gap-4">
-<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
-<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
-<a class="bg-white text-black p-3 hover:bg-primary transition-colors" href="#"><span class="material-symbols-outlined">podcasts</span></a>
-</div>
-</div>
-<div class="space-y-6">
-<h4 class="text-xl font-black uppercase tracking-widest border-b-2 border-primary pb-2 inline-block">Location</h4>
-<div class="space-y-2 text-slate-400">
-<p>124 Industrial Way</p>
-<p>Brooklyn, NY 11201</p>
-<p class="pt-4 text-white font-bold">Mon - Fri: 7am - 8pm</p>
-<p class="text-white font-bold">Sat - Sun: 8am - 9pm</p>
-</div>
-</div>
-<div class="space-y-6">
-<h4 class="text-xl font-black uppercase tracking-widest border-b-2 border-primary pb-2 inline-block">Newsletter</h4>
-<p class="text-slate-400">Get brew guides and event invites.</p>
-<form class="space-y-4">
-<input class="w-full bg-slate-900 border-2 border-slate-700 px-4 py-3 text-white focus:border-primary focus:ring-0" placeholder="Email Address" type="email"/>
-<button class="w-full bg-primary text-black py-3 font-black uppercase">Join the List</button>
-</form>
-</div>
-</div>
-<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-800 text-slate-500 text-sm flex flex-col md:flex-row justify-between gap-4">
-<p>© 2023 INAZI COFFEE ROASTERS. ALL RIGHTS RESERVED.</p>
-<div class="flex gap-8 uppercase font-bold tracking-widest">
-<a href="#">Privacy</a>
-<a href="#">Terms</a>
-<a href="#">Cookies</a>
-</div>
-</div>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1><span>Brew.</span><span>Chill.</span><span>Repeat.</span></h1>
+      <p>Phin coffee, whisked matcha and warm bánh mì. Make it yours and order in seconds.</p>
+      <div class="row"><a class="btn dark large" href="#menu">Order now</a></div>
+    </div>
+    <div class="stage">
+      <div class="hero-cup"></div>
+      <div class="hero-tag" hidden><strong></strong><button type="button" class="btn go"></button></div>
+    </div>
+    <div class="swatches" role="group" aria-label="Choose the featured drink"></div>
+  </section>
+  <div class="strip" aria-hidden="true"><div><span>Slow phin coffee<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whisked matcha<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Salted cream<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whole-leaf tea<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Warm bánh mì<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Cold brew<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span></div><div><span>Slow phin coffee<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whisked matcha<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Salted cream<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whole-leaf tea<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Warm bánh mì<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Cold brew<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span></div><div><span>Slow phin coffee<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whisked matcha<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Salted cream<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Whole-leaf tea<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Warm bánh mì<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span><span>Cold brew<svg viewBox="0 0 11 17"><path d="M7.2 .8L.9 9.4H4.6L2.8 16.2L10.1 6.8H6.2Z"/></svg></span></div></div>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2>The full menu</h2>
+        <div class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.5L21 21"/></svg><label class="sr" for="menu-search">Search the menu</label><input id="menu-search" type="search" placeholder="Search drinks and food" autocomplete="off"></div>
+      </div>
+      <div class="chips" id="menu-filters" role="group" aria-label="Filter the menu"></div>
+      <p class="sr" id="menu-status" role="status"></p>
+    </div>
+    <nav class="rail" id="menu-rail" aria-label="Menu categories"></nav>
+    <div class="wrap" id="menu-list"></div>
+  </section>
+
+  <section class="volt wrap" id="voltage" data-v="3">
+    <div class="volt-top">
+      <div>
+        <h2>How awake do you need to be?</h2>
+        <p class="big volt-word" aria-hidden="true">Awake</p>
+        <label class="sr" for="volt-range">Caffeine level</label>
+        <input class="slider" id="volt-range" type="range" min="0" max="5" step="1" value="3">
+        <div class="scale" aria-hidden="true"><span>No caffeine</span><span>All of it</span></div>
+      </div>
+      <div class="volt-meter" aria-hidden="true"></div>
+    </div>
+    <div class="picks"></div>
+  </section>
+
+  <section class="space" id="space">
+    <div class="wrap"><h2>Find your seat</h2></div>
+    <div class="scene"><svg viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of the shop from left to right: a patio under an umbrella, the main hall, the brew bar and a study corner"><g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 -10H400V640H-10Z" fill="#BFD7EA"/><circle cx="82" cy="92" r="44" fill="#FFD23F"/><path d="M-10 420Q90 350 190 400T400 372V640H-10Z" fill="#7FA83E"/><path d="M-10 500H400V640H-10Z" fill="#EAF4D3"/><path d="M-10 552H400M60 500L30 630M180 500L170 630M300 500L312 630" fill="none" stroke-width="3"/><path d="M210 210V540" fill="none" stroke-width="10"/><path d="M50 236Q70 110 210 104Q350 110 370 236Z" fill="#E07A5F"/><path d="M130 236Q134 130 210 104Q286 130 290 236Z" fill="#fff"/><path d="M178 540H242V556H178Z" fill="#000"/><g transform="translate(112 372)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#FFD23F"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#D9A074"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#2A1710"/></g><g transform="translate(318 372)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#D6336C"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#8A5A3C"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#000"/></g><path d="M140 430H280V448H140Z" fill="#fff"/><path d="M160 448L150 556M260 448L270 556" fill="none"/><path d="M172 398h24l-4 32h-16z" fill="#7FA83E"/><path d="M228 398h24l-4 32h-16z" fill="#E9A23B"/><g transform="translate(34 556) scale(0.9)"><path d="M0 -60Q-50 -80 -56 -140Q-8 -130 0 -60Q-14 -130 16 -180Q36 -120 0 -60Q20 -120 66 -130Q56 -76 0 -60Z" fill="#4E9A51"/><path d="M-30 -62H30L22 0H-22Z" fill="#fff"/></g><path d="M400 -10H830V640H400Z" fill="#E07A5F"/><path d="M400 520H1610V640H400Z" fill="#5B3420"/><path d="M400 560H1600M520 520L490 640M700 520L690 640M880 520L884 640M1060 520L1080 640M1240 520L1276 640M1420 520L1472 640" fill="none" stroke-width="3"/><path d="M470 130H770V400H470Z" fill="#FFF3C4"/><path d="M470 330Q540 280 610 326T770 300V400H470Z" fill="#CFE3A1"/><path d="M620 130V400M470 262H770" fill="none" stroke-width="8"/><path d="M456 400H784V418H456Z" fill="#fff"/><g class="lamp"><path d="M520 0V46" fill="none"/><path d="M476 92L502 46H538L564 92Z" fill="#FFD23F"/><path d="M506 92a14 12 0 0028 0z" fill="#fff"/></g><g class="lamp"><path d="M700 0V78" fill="none"/><path d="M656 124L682 78H718L744 124Z" fill="#BFD7EA"/><path d="M686 124a14 12 0 0028 0z" fill="#fff"/></g><g transform="translate(540 364)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#BFD7EA"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#D9A074"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#2A1710"/></g><g transform="translate(706 364)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#fff"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#F0C29C"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#A4481F"/></g><path d="M512 470h56v14h-56zM520 484l-6 76M560 484l6 76" fill="#FFD23F"/><path d="M678 470h56v14h-56zM686 484l-6 76M726 484l6 76" fill="#FFD23F"/><path d="M560 436H686V452H560Z" fill="#fff"/><path d="M623 452V560M590 564H656" fill="none" stroke-width="9"/><path d="M588 404h24l-4 32h-16z" fill="#5B3420"/><path d="M636 404h24l-4 32h-16z" fill="#F2879F"/><g transform="translate(436 570) scale(1.05)"><path d="M0 -60Q-50 -80 -56 -140Q-8 -130 0 -60Q-14 -130 16 -180Q36 -120 0 -60Q20 -120 66 -130Q56 -76 0 -60Z" fill="#4E9A51"/><path d="M-30 -62H30L22 0H-22Z" fill="#fff"/></g><path d="M830 -10H1230V520H830Z" fill="#EAF4D3"/><path d="M876 56H1052V206H876Z" fill="#000"/><path d="M958 76L920 132H946L930 186L992 116H962Z" fill="#FFD23F" stroke="none"/><path d="M1008 92h28M1008 116h28M1008 140h28M1008 164h20" stroke="#fff" fill="none"/><path d="M1080 150H1216V164H1080Z" fill="#fff"/><path d="M1092 84h34v66h-34z" fill="#E07A5F"/><path d="M1132 96h30v54h-30z" fill="#2A1710"/><path d="M1170 84h34v66h-34z" fill="#FFD23F"/><path d="M1080 236H1216V250H1080Z" fill="#fff"/><path d="M1094 204h24l-4 32h-16z" fill="#fff"/><path d="M1128 204h24l-4 32h-16z" fill="#fff"/><path d="M1162 204h24l-4 32h-16z" fill="#fff"/><g transform="translate(1000 284)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#000"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#F0C29C"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#D6336C"/><path d="M-20 62H20V130H-20Z" fill="#E07A5F"/></g><path d="M1050 300H1200V318H1050Z" fill="#fff"/><path d="M1058 318H1192V394H1058Z" fill="#C9CDD2"/><path d="M1078 350H1112V366H1078ZM1138 350H1172V366H1138Z" fill="#000"/><circle cx="1125" cy="336" r="7" fill="#FFD23F"/><path d="M1150 318H1192V394H1160Z" fill="#000" fill-opacity=".14" stroke="none"/><path d="M850 394H1214V416H850Z" fill="#fff"/><path d="M864 416H1200V560H864Z" fill="#FFD23F"/><path d="M948 416V560M1032 416V560M1116 416V560" fill="none"/><path d="M880 340h48l-6 26h-36zM872 340h64M886 366l4 28h28l4-28" fill="#C9CDD2"/><path d="M1230 -10H1610V520H1230Z" fill="#BFE3D0"/><path d="M1272 60H1440V300H1272Z" fill="#fff"/><path d="M1272 140H1440M1272 220H1440" fill="none" stroke-width="7"/><path d="M1282 80h18v56h-18z" fill="#E07A5F" stroke-width="4"/><path d="M1303 88h22v48h-22z" fill="#FFD23F" stroke-width="4"/><path d="M1328 74h16v62h-16z" fill="#000" stroke-width="4"/><path d="M1347 92h18v44h-18z" fill="#7FA83E" stroke-width="4"/><path d="M1368 78h22v58h-22z" fill="#D6336C" stroke-width="4"/><path d="M1393 86h16v50h-16z" fill="#BFD7EA" stroke-width="4"/><path d="M1282 154h22v62h-22z" fill="#FFD23F" stroke-width="4"/><path d="M1307 172h16v44h-16z" fill="#000" stroke-width="4"/><path d="M1326 158h18v58h-18z" fill="#7FA83E" stroke-width="4"/><path d="M1347 166h22v50h-22z" fill="#D6336C" stroke-width="4"/><path d="M1372 160h16v56h-16z" fill="#BFD7EA" stroke-width="4"/><path d="M1391 168h18v48h-18z" fill="#E07A5F" stroke-width="4"/><path d="M1282 238h16v58h-16z" fill="#000" stroke-width="4"/><path d="M1301 246h18v50h-18z" fill="#7FA83E" stroke-width="4"/><path d="M1322 240h22v56h-22z" fill="#D6336C" stroke-width="4"/><path d="M1347 248h16v48h-16z" fill="#BFD7EA" stroke-width="4"/><path d="M1366 234h18v62h-18z" fill="#E07A5F" stroke-width="4"/><path d="M1387 252h22v44h-22z" fill="#FFD23F" stroke-width="4"/><g class="lamp"><path d="M1530 0V60" fill="none"/><path d="M1486 106L1512 60H1548L1574 106Z" fill="#E07A5F"/><path d="M1516 106a14 12 0 0028 0z" fill="#fff"/></g><circle cx="1530" cy="250" r="42" fill="#fff"/><path d="M1530 224V250L1548 262" fill="none"/><g transform="translate(1400 356)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M-34 130V62Q-34 34 0 34Q34 34 34 62V130Z" fill="#7FA83E"/><path d="M10 36Q34 38 34 62V130H14Z" fill="#000" fill-opacity=".14" stroke="none"/><circle cy="6" r="25" fill="#D9A074"/><path d="M-27 6Q-30 -26 2 -26Q32 -26 27 8Q18 -8 -4 -8Q-20 -8 -27 6Z" fill="#000"/></g><path d="M1300 446H1560V464H1300Z" fill="#fff"/><path d="M1320 464V562M1540 464V562" fill="none" stroke-width="9"/><path d="M1436 400H1516L1528 446H1448Z" fill="#C9CDD2"/><path d="M1488 414l-10 14h8l-4 10 14-16h-8z" fill="#000" stroke="none"/><path d="M1328 414h24l-4 32h-16z" fill="#2A1710"/><path d="M400 -10V640M830 -10V520M1230 -10V520" fill="none" stroke-width="10"/></g></svg></div>
+    <div class="zones wrap">
+      <button type="button" class="zone" aria-pressed="false" data-x="0.13"><b>Outdoor patio</b><span>Shade, plants and a good view of the street.</span></button>
+      <button type="button" class="zone" aria-pressed="false" data-x="0.385"><b>Main hall</b><span>Big window, small tables, easy conversation.</span></button>
+      <button type="button" class="zone" aria-pressed="false" data-x="0.645"><b>Brew bar</b><span>Watch the phins drip and ask us anything.</span></button>
+      <button type="button" class="zone" aria-pressed="false" data-x="0.885"><b>Study corner</b><span>Quiet, lamps, and a socket at every seat.</span></button>
+    </div>
+  </section>
+
+  <section class="events wrap" id="events">
+    <h2>This week at Inazi</h2>
+    <article class="ticket" style="--field:#BFE3D0"><time data-day="6"></time><div><h3>Manual brew workshop</h3><p>Pour, taste, adjust. Learn a V60 recipe you can repeat at home, with our head barista.</p><p><b>18:00 to 20:00</b></p></div><p class="cost">350.000đ</p></article>
+    <article class="ticket" style="--field:#F5F7DC"><time data-day="5"></time><div><h3>Vinyl night: jazz & beans</h3><p>Old records, low lights and coffee drinks that borrow from the cocktail bar.</p><p><b>19:00 to 21:00</b></p></div><p class="cost">Free entry</p></article>
+    <article class="ticket" style="--field:#FFD23F"><time data-day="0"></time><div><h3>Open cupping table</h3><p>Slurp five coffees side by side and vote for the next guest bean.</p><p><b>9:00 to 10:30</b></p></div><p class="cost">Free entry</p></article>
+  </section>
+</main>
+<footer class="foot wrap" id="visit">
+  <div class="foot-grid">
+    <div><h3>Come by</h3><p>Order here, pay at the counter, and we call your number when it’s ready.</p><p class="open" id="open-now"></p></div>
+    <div><h3>Hours</h3><dl><dt>Monday to Friday</dt><dd>7:00 to 20:00</dd><dt>Weekend</dt><dd>8:00 to 21:00</dd></dl></div>
+    <div><h3>Behind the counter</h3><a href="card.html">My points and orders</a><br><a href="login.html">Staff sign in</a><p>Inazi is a fictional coffee shop, built as a design and engineering project.</p></div>
+  </div>
+  <p class="mega" aria-hidden="true">INAZI COFFEE</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const tl = gsap.timeline();
-
-    // 1. Bean falls into the cup
-    tl.to("#coffee-bean", {
-      y: window.innerHeight / 2 - 20, // adjust drop distance based on screen
-      rotation: 180,
-      duration: 0.8,
-      ease: "power2.in"
-    })
-    // 2. Bean disappears
-    .to("#coffee-bean", { opacity: 0, duration: 0.05 })
-    // 3. Cup squish reaction
-    .to("#coffee-cup", { 
-      y: 10, scaleY: 0.85, scaleX: 1.05, duration: 0.1, ease: "power1.inOut", yoyo: true, repeat: 1 
-    }, "-=0.05")
-    // 4. Liquid splash erupts
-    .to("#splash-liquid", {
-      scale: 1,
-      opacity: 1,
-      duration: 0.5,
-      ease: "back.out(1.5)"
-    }, "-=0.15")
-    // 5. Splash expands aggressively to cover whole screen
-    .to("#splash-liquid", {
-      scale: 25,
-      duration: 0.7,
-      ease: "power3.in"
-    }, "+=0.2")
-    // 6. Fade whole overlay out
-    .to("#splash-overlay", {
-      opacity: 0,
-      duration: 0.6,
-      ease: "power2.inOut",
-      onComplete: () => {
-        document.getElementById("splash-overlay").style.display = "none";
-        document.getElementById("main-body").classList.remove("overflow-hidden");
-      }
-    });
-  });
-</script>
-</body></html>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <header><h2 id="drawer-title">Your order</h2></header>
+  <button type="button" class="btn square close" aria-label="Close cart" data-close><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <ul class="lines" id="drawer-lines"></ul>
+  <footer hidden><p class="sum"><span>Total</span><span class="price" id="drawer-total"></span></p><a class="btn go large wide" href="checkout.html">Check out</a></footer>
+</dialog>
+</body>
+</html>

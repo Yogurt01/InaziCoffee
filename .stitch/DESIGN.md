@@ -16,27 +16,29 @@ We avoid "AI slop" (generic, safe, soft designs). We embrace **Neo-brutalism**:
 ---
 
 ## 2. Color Palette
-Using `theme-factory` logic, these are our primary CSS variables:
+Tokens live in `site/css/theme.css`.
 
 | Token | Value | Usage |
 | :--- | :--- | :--- |
-| `--bg-main` | `#F5F7DC` (Beige) | Primary background |
-| `--bg-alt` | `#EAF4D3` (Light Green) | Sections, cards, or hero background |
-| `--accent` | `#E07A5F` (Burnt Orange) | Primary CTA buttons, tags, "Best Seller" labels |
-| `--border` | `#000000` (Black) | All borders and text |
-| `--shadow` | `#000000` (Black) | Offset shadows |
+| `--paper` | `#F5F7DC` (Beige) | Page background |
+| `--leaf` | `#EAF4D3` (Light Green) | Category rail, staff pages |
+| `--accent` | `#E07A5F` (Burnt Orange) | Primary buttons, events |
+| `--ink` | `#000000` (Black) | Borders, text, shadows |
+| `--yolk` `--matcha` `--sky` `--rose` `--peach` | see file | Flat drink colours: hero, cards, selected states |
+
+The drink sets the field colour. The hero, the card and the customiser all take `--field` from the item's `bg`.
 
 ---
 
 ## 3. Typography
-We prioritize distinctive, characterful font choices as per `frontend-design` guidelines:
+- **Display**: `Dela Gothic One`. Sentence case, line-height about 1, slightly tight. Headings, prices, order numbers. Supports Vietnamese.
+- **Body**: `Space Grotesk` 500, 700 for labels. Never under 14px.
 
-- **Headings (H1, H2, H3)**: `Space Grotesk`, sans-serif. 
-  - *Style*: Bold (700+), uppercase for primary headlines. 
-  - *Letter-spacing*: Slightly tight (-0.02em).
-- **Body Text**: `Inter`, sans-serif. 
-  - *Style*: Regular (400) or Medium (500).
-  - *Line-height*: 1.6 for readability.
+### Illustration
+No photos. `site/js/art.js` draws every item from a recipe in `menu-data.js` (vessel, liquid layers, toppings). Black 5px outline, light from the left, one flat shadow plane. Rounded shapes are fine inside drawings, never on UI boxes.
+
+### Motion
+Snappy overshoot (`--snap`) for things you touch, smooth (`--out`) for things that pour or slide. All of it is off under `prefers-reduced-motion`.
 
 ---
 

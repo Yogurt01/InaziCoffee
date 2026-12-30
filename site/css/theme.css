@@ -1,15 +1,29 @@
 :root {
-  /* Brand Guidelines / Theme Factory */
-  --color-bg-primary: #F5F7DC;
-  --color-bg-secondary: #EAF4D3;
-  --color-accent: #E07A5F;
-  --color-border: #000000;
-  
-  /* Neo-brutalism Structural Variables */
-  --border-width: 3px;
-  --shadow-offset: 5px;
-  
-  /* Typography Variables */
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  color-scheme: light;
+  /* Brand */
+  --paper: #F5F7DC;
+  --leaf: #EAF4D3;
+  --accent: #E07A5F;
+  --ink: #000;
+  /* Drink colours, used as flat fields */
+  --yolk: #FFD23F;
+  --matcha: #CFE3A1;
+  --sky: #BFD7EA;
+  --rose: #F6C1CF;
+  --peach: #FFB454;
+  --espresso: #2A1710;
+  --alert: #D6336C;
+  /* Structure */
+  --line: 3px solid var(--ink);
+  --drop: 5px;
+  --shadow: var(--drop) var(--drop) 0 0 var(--ink);
+  --gutter: max(5vw, 16px);
+  --head: 76px;
+  /* Type */
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --body: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+  /* Motion */
+  --snap: cubic-bezier(.2, 1.4, .4, 1);
+  --out: cubic-bezier(.16, 1, .3, 1);
 }
+@media (max-width: 760px) { :root { --head: 64px; } }
